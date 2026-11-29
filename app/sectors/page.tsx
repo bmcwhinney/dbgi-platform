@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SECTORS } from "@/types/content";
 import { getArticlesBySector } from "@/lib/articles";
+import { SectorIcon } from "@/components/SectorIcon";
 
 export const metadata: Metadata = {
   title: "Sectors",
@@ -23,13 +24,20 @@ export default function SectorsPage() {
 
       <div className="sector-hub-grid">
         {SECTORS.map((sector) => {
-          const count = getArticlesBySector(sector.slug).length;
+          const stories = getArticlesBySector(sector.slug);
+          const latest = stories[0];
           return (
             <Link key={sector.slug} href={`/sectors/${sector.slug}`} className="sector-hub-card">
+              <SectorIcon sector={sector.slug} className="sector-hub-icon" />
               <div className="sector-hub-title serif-text">{sector.label}</div>
               <p className="sector-hub-scope">{sector.scope}</p>
+              {latest && (
+                <p className="sector-hub-latest">
+                  <span>Latest</span> {latest.title}
+                </p>
+              )}
               <div className="sector-hub-count">
-                {count} {count === 1 ? "story" : "stories"}
+                {stories.length} {stories.length === 1 ? "story" : "stories"}
               </div>
             </Link>
           );

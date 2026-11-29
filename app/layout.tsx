@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { NewsletterBlock } from "@/components/NewsletterBlock";
 import { OrganizationJsonLd } from "@/components/JsonLd";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/urls";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -21,34 +22,29 @@ const publicSans = Public_Sans({
   display: "swap",
 });
 
-const SITE_URL = "https://dominicabgi.site";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DBGI Platform",
-    template: "%s | DBGI Platform",
+    default: "DBGI | Dominica Business Growth & Innovation",
+    template: "%s | DBGI",
   },
-  description:
-    "Dominica Business Growth & Innovation — weekly business news from the nature isle.",
+  description: SITE_DESCRIPTION,
   icons: {
     icon: "/images/dbgi-favicon.png",
     apple: "/images/dbgi-favicon.png",
   },
   openGraph: {
     type: "website",
-    siteName: "DBGI Platform",
-    title: "DBGI Platform",
-    description:
-      "Dominica Business Growth & Innovation — weekly business news from the nature isle.",
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
     images: [{ url: "/images/dbgi-og-v2.jpg", width: 1200, height: 1200 }],
     url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: "DBGI Platform",
-    description:
-      "Dominica Business Growth & Innovation — weekly business news from the nature isle.",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
     images: ["/images/dbgi-og-v2.jpg"],
   },
   alternates: {

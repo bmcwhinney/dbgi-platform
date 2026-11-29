@@ -1,8 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SECTORS } from "@/types/content";
-import { getArticlesBySector } from "@/lib/articles";
-import { ListingCard } from "@/components/ArticleCards";
+import { getArticlesBySector, getSectorFigures } from "@/lib/articles";
+import { getProjectsBySector } from "@/lib/projects";
+import { FeatureCard, ListingCard } from "@/components/ArticleCards";
+import { FigureStrip } from "@/components/FigureStrip";
+import { ProjectRow } from "@/components/ProjectRow";
+import { SectionHeader } from "@/components/SectionHeader";
 import { SectorStrip } from "@/components/SectorStrip";
 
 export function generateStaticParams() {
@@ -22,7 +26,7 @@ export async function generateMetadata({
     title: sector.label,
     description: `${sector.scope} ${sector.questions}`,
     alternates: { canonical: `/sectors/${sector.slug}` },
-    openGraph: { title: `${sector.label} | DBGI Platform`, description: sector.scope },
+    openGraph: { title: `${sector.label} | DBGI`, description: sector.scope },
   };
 }
 
@@ -31,7 +35,9 @@ export default async function SectorPage({ params }: { params: Promise<{ sector:
   const sector = SECTORS.find((s) => s.slug === slug);
   if (!sector) notFound();
 
-  const articles = getArticlesBySector(sector.slug);
+  const [first, ...rest] = getArticlesBySector(sector.slug);
+  const figures = getSectorFigures(sector.slug);
+  const projects = getProjectsBySector(sector.slug);
 
   return (
     <>
@@ -41,19 +47,36 @@ export default async function SectorPage({ params }: { params: Promise<{ sector:
         <p className="listing-standfirst">{sector.scope}</p>
       </div>
 
+      {figures.length > 1 && (
+        <div className="sector-figures">
+          <FigureStrip figures={figures} />
+        </div>
+      )}
+
+      {first ? (
+        <FeatureCard article={first} />
+      ) : (
+        <p className="listing-empty">No reporting published in this sector yet.</p>
+      )}
+
       <section className="spec-section">
         <div className="spec-label">The questions we pursue</div>
         <p className="spec-lede serif-text">{sector.questions}</p>
       </section>
 
-      {articles.length > 0 ? (
+      {rest.length > 0 && (
         <div className="listing-grid">
-          {articles.map((article) => (
+          {rest.map((article) => (
             <ListingCard key={article.slug} article={article} />
           ))}
         </div>
-      ) : (
-        <p className="listing-empty">No reporting published in this sector yet.</p>
+      )}
+
+      {projects.length > 0 && (
+        <>
+          <SectionHeader title="What's being built" href="/projects" more="Project tracker" />
+          <ProjectRow projects={projects} />
+        </>
       )}
 
       <SectorStrip active={sector.slug} />

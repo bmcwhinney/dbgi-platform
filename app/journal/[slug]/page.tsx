@@ -4,7 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllArticles, getArticle, getRelatedArticles } from "@/lib/articles";
-import { formatLabel, sectorLabel } from "@/types/content";
+import { formatDate, formatLabel, sectorLabel } from "@/types/content";
+import { getProjectByStory } from "@/lib/projects";
+import { FigureStrip } from "@/components/FigureStrip";
+import { ReadingProgress } from "@/components/ReadingProgress";
+import { SaveButton } from "@/components/SaveButton";
+import { SectionHeader } from "@/components/SectionHeader";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { mdxComponents } from "@/lib/mdx-components";
 import { ClockIcon } from "@/components/icons";
@@ -35,9 +40,6 @@ export async function generateMetadata({
     openGraph: {
       title: article.title,
       description: article.standfirst,
-      ...(article.heroImage && {
-        images: [{ url: article.heroImage, alt: article.heroImageAlt }],
-      }),
       type: "article",
       publishedTime: article.date,
       modifiedTime: article.updated,
@@ -50,17 +52,9 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: article.title,
       description: article.standfirst,
-      ...(article.heroImage && { images: [article.heroImage] }),
     },
+    ...(article.placeholder && { robots: { index: false } }),
   };
-}
-
-function formatDate(value: string): string {
-  return new Date(value).toLocaleDateString("en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -69,10 +63,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound();
 
   const related = getRelatedArticles(article);
+  const project = getProjectByStory(article.slug);
+  const hero = article.placeholder ? undefined : article.heroImage;
 
   return (
     <article>
-      <ArticleJsonLd article={article} />
+      {!article.placeholder && <ArticleJsonLd article={article} />}
+      <ReadingProgress targetId="story-body" />
       <div className="article-hero">
         <span className="eyebrow">
           {formatLabel(article.format)}
@@ -106,21 +103,24 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
 
-        <ShareBar url={absoluteArticleUrl(article)} title={article.title} />
+        <div className="article-actions">
+          <ShareBar url={absoluteArticleUrl(article)} title={article.title} />
+          <SaveButton slug={article.slug} />
+        </div>
 
         {article.video ? (
           <div className="article-media">
             <VideoEmbed
               playbackId={article.video.playbackId}
               title={article.video.title ?? article.title}
-              poster={article.heroImage}
+              poster={hero}
             />
           </div>
         ) : (
-          article.heroImage && (
+          hero && (
             <div className="article-media">
               <Image
-                src={article.heroImage}
+                src={hero}
                 alt={article.heroImageAlt ?? ""}
                 width={1400}
                 height={900}
@@ -130,10 +130,39 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           )
         )}
         {article.imageCredit && <p className="article-credit">{article.imageCredit}</p>}
+
+        {article.figures && article.figures.length > 1 && <FigureStrip figures={article.figures} />}
       </div>
 
-      <div className="article-body">
+      <div className="article-body" id="story-body">
+        {article.keyPoints && (
+          <aside className="in-brief" aria-label="In brief">
+            <div className="article-note-label">In brief</div>
+            <ul>
+              {article.keyPoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </aside>
+        )}
+
         <MDXRemote source={article.content} components={mdxComponents} />
+
+        {article.watching && (
+          <aside className="article-note" aria-label="What we are watching">
+            <div className="article-note-label">What we are watching</div>
+            <ul>
+              {article.watching.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            {project && (
+              <Link href={`/projects#${project.slug}`} className="fw-link">
+                Follow it on the project tracker
+              </Link>
+            )}
+          </aside>
+        )}
 
         {article.sources && article.sources.length > 0 && (
           <aside className="article-note" aria-label="Sources">
@@ -159,9 +188,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </div>
 
       {related.length > 0 && (
-        <section className="related-section" aria-label="Related stories">
-          <div className="related-section-label">More from the Journal</div>
-          <div className="related-grid">
+        <section aria-label="Read next">
+          <SectionHeader
+            title="Read next"
+            href={article.sector ? `/sectors/${article.sector}` : "/journal"}
+            more={article.sector ? `More on ${sectorLabel(article.sector).toLowerCase()}` : "See all"}
+          />
+          <div className="listing-grid">
             {related.map((r) => (
               <ListingCard key={r.slug} article={r} />
             ))}

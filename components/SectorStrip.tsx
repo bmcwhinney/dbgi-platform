@@ -4,7 +4,7 @@ import { SECTORS } from "@/types/content";
 export function SectorStrip({ active }: { active?: string }) {
   return (
     <section className="sector-strip" aria-label="Sector categories">
-      <div className="sector-label">Browse by sector:</div>
+      <div className="sector-label">Sectors</div>
       {SECTORS.map((sector) => (
         <Link
           key={sector.slug}

@@ -27,6 +27,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Opportunities", href: "/opportunities" },
+      { label: "Project tracker", href: "/projects" },
       { label: "Search", href: "/search" },
       { label: "RSS", href: "/feed.xml" },
     ],

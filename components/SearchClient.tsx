@@ -1,23 +1,47 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import type { SearchableArticle } from "@/lib/articles";
-import { articleHref } from "@/lib/urls";
+import { SECTORS, articleEyebrow } from "@/types/content";
+import type { SearchableStory } from "@/lib/articles";
+import { ListingCard } from "./ArticleCards";
 import { SearchIcon } from "./icons";
 
-export function SearchClient({ articles }: { articles: SearchableArticle[] }) {
+export function SearchClient({ stories }: { stories: SearchableStory[] }) {
   const [query, setQuery] = useState("");
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
+  // Supports links such as /search?q=airport
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setQuery(q);
+  }, []);
 
-    return articles.filter((a) =>
-      [a.title, a.standfirst, a.eyebrow].some((field) => field.toLowerCase().includes(q))
-    );
-  }, [articles, query]);
+  // Matches in the headline rank above matches in the summary or the body.
+  const results = useMemo(() => {
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return [];
+
+    return stories
+      .map((story) => {
+        const title = story.title.toLowerCase();
+        const summary = `${story.standfirst} ${articleEyebrow(story)}`.toLowerCase();
+        const body = story.text.toLowerCase();
+        let score = 0;
+        for (const word of words) {
+          if (title.includes(word)) score += 4;
+          else if (summary.includes(word)) score += 2;
+          else if (body.includes(word)) score += 1;
+          else return { story, score: 0 };
+        }
+        return { story, score: story.placeholder ? score - 0.5 : score };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map((r) => r.story);
+  }, [stories, query]);
+
+  const searching = query.trim().length > 0;
+  const shown = searching ? results : stories.filter((s) => !s.placeholder).slice(0, 6);
 
   return (
     <>
@@ -29,42 +53,37 @@ export function SearchClient({ articles }: { articles: SearchableArticle[] }) {
           <input
             type="search"
             className="search-input"
-            placeholder="Search articles by title or topic…"
+            placeholder="Search the Journal"
+            aria-label="Search the Journal"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
           />
         </div>
+        {!searching && (
+          <nav className="pill-row" aria-label="Sectors">
+            {SECTORS.map((sector) => (
+              <Link key={sector.slug} href={`/sectors/${sector.slug}`} className="sector-pill">
+                {sector.label}
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
 
-      {query.trim() && (
-        <p className="search-count">
-          {results.length} {results.length === 1 ? "result" : "results"} for &ldquo;{query}&rdquo;
-        </p>
-      )}
+      <p className="search-count" role="status">
+        {searching
+          ? `${results.length} ${results.length === 1 ? "result" : "results"} for “${query}”`
+          : "Latest stories"}
+      </p>
 
-      {results.length > 0 && (
+      {shown.length > 0 ? (
         <div className="listing-grid">
-          {results.map((article) => (
-            <Link key={article.slug} href={articleHref(article)} className="listing-card">
-              {article.heroImage && (
-                <div className="mid-image-placeholder">
-                  <Image
-                    src={article.heroImage}
-                    alt={article.heroImageAlt ?? ""}
-                    width={640}
-                    height={420}
-                  />
-                </div>
-              )}
-              <span className="eyebrow">{article.eyebrow}</span>
-              <h3 className="listing-card-headline serif-text">{article.title}</h3>
-            </Link>
+          {shown.map((story) => (
+            <ListingCard key={story.slug} article={story} />
           ))}
         </div>
-      )}
-
-      {query.trim() && results.length === 0 && (
+      ) : (
         <p className="listing-empty">No stories match &ldquo;{query}&rdquo; yet.</p>
       )}
     </>

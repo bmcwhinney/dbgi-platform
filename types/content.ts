@@ -68,6 +68,11 @@ export interface ArticleSource {
   url: string;
 }
 
+export interface Figure {
+  value: string;
+  label: string;
+}
+
 export interface ArticleFrontmatter {
   title: string;
   format: FormatSlug;
@@ -86,12 +91,46 @@ export interface ArticleFrontmatter {
   disclosure?: string;
   video?: ArticleVideo;
   featured?: boolean;
+  // Headline figures. The first one also becomes the story's artwork when it has no hero image.
+  figures?: Figure[];
+  // Two or three sentences shown as "In brief" above the body.
+  keyPoints?: string[];
+  // Open questions shown as "What we are watching" below the body.
+  watching?: string[];
+  // Unsourced placeholder copy: stays in the Journal, but is never recommended or syndicated.
+  placeholder?: boolean;
 }
 
 export interface Article extends ArticleFrontmatter {
   slug: string;
   readTime: string;
   content: string;
+}
+
+// What a card needs. Safe to pass to client components (no article body).
+export type StoryCard = Pick<
+  Article,
+  | "slug"
+  | "title"
+  | "standfirst"
+  | "format"
+  | "sector"
+  | "date"
+  | "readTime"
+  | "heroImage"
+  | "heroImageAlt"
+  | "video"
+  | "figures"
+  | "placeholder"
+>;
+
+export function formatDate(value: string, month: "long" | "short" = "long"): string {
+  return new Date(value).toLocaleDateString("en-GB", {
+    year: "numeric",
+    month,
+    day: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 export interface ViewpointFrontmatter {

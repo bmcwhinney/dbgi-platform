@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { FORMATS, type Article, type FormatSlug } from "@/types/content";
-import { ListingCard } from "./ArticleCards";
+import { FORMATS, type FormatSlug, type StoryCard } from "@/types/content";
+import { FeatureCard, ListingCard } from "./ArticleCards";
 import { SectorStrip } from "./SectorStrip";
 
 export function JournalListing({
@@ -9,9 +9,11 @@ export function JournalListing({
   active,
 }: {
   title: string;
-  articles: Article[];
+  articles: StoryCard[];
   active?: FormatSlug;
 }) {
+  const [first, ...rest] = articles;
+
   return (
     <>
       <div className="listing-header">
@@ -33,12 +35,17 @@ export function JournalListing({
         </nav>
       </div>
 
-      {articles.length > 0 ? (
-        <div className="listing-grid">
-          {articles.map((article) => (
-            <ListingCard key={article.slug} article={article} />
-          ))}
-        </div>
+      {first ? (
+        <>
+          <FeatureCard article={first} />
+          {rest.length > 0 && (
+            <div className="listing-grid">
+              {rest.map((article) => (
+                <ListingCard key={article.slug} article={article} />
+              ))}
+            </div>
+          )}
+        </>
       ) : (
         <p className="listing-empty">Nothing published in this series yet.</p>
       )}

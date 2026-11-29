@@ -42,7 +42,7 @@ export default function AboutPage() {
       <p>
         <Link href="/fieldwork">Fieldwork Dominica</Link> is DBGI&apos;s advisory and venture development arm. It
         takes on commissioned research, advisory and concept development, and develops original
-        concepts of its own, the first of which is Morne.
+        concepts of its own.
       </p>
 
       <h2>How the two are kept apart</h2>

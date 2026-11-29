@@ -1,10 +1,8 @@
-import { getAllArticles } from "@/lib/articles";
-import { articleHref } from "@/lib/urls";
+import { getReportedArticles } from "@/lib/articles";
+import { SITE_NAME, SITE_URL, articleHref } from "@/lib/urls";
 import { articleEyebrow } from "@/types/content";
 
 export const dynamic = "force-static";
-
-const SITE_URL = "https://dominicabgi.site";
 
 function escapeXml(value: string): string {
   return value
@@ -16,7 +14,7 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-  const articles = getAllArticles();
+  const articles = getReportedArticles();
 
   const items = articles
     .map((article) => {
@@ -37,9 +35,9 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>DBGI Platform</title>
+    <title>${SITE_NAME}</title>
     <link>${SITE_URL}</link>
-    <description>Dominica Business Growth &amp; Innovation — weekly business news from the nature isle.</description>
+    <description>Dominica Business Growth &amp; Innovation. Weekly business news from the nature isle.</description>
     <language>en</language>${items}
   </channel>
 </rss>`;

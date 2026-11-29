@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { ServiceArt } from "@/components/ServiceArt";
 import { FIELDWORK_SERVICES } from "@/lib/fieldwork";
 
 export const metadata: Metadata = {
@@ -35,9 +36,9 @@ export default function FieldworkPage() {
       <section className="spec-section">
         <div className="spec-label">What we do</div>
         <div className="fw-services">
-          {FIELDWORK_SERVICES.map((service, index) => (
-            <div key={service.name} className="fw-service">
-              <div className="fw-kicker">0{index + 1}</div>
+          {FIELDWORK_SERVICES.map((service) => (
+            <div key={service.name} className="fw-service fw-cell">
+              <ServiceArt name={service.name} />
               <h2 className="fw-service-name serif-text">{service.name}</h2>
               <p className="fw-service-question serif-text">{service.question}</p>
               <p className="fw-service-text">{service.deliverable}</p>
@@ -62,29 +63,12 @@ export default function FieldworkPage() {
             <h2 className="two-col-title serif-text">Concepts</h2>
             <p className="spec-text">
               Concepts start with our own research and design. Partners can commission further
-              development or talk to us about taking part. The first is{" "}
+              development or talk to us about taking part. One is in development,{" "}
               <Link href="/fieldwork/concepts/morne">Morne</Link>.
             </p>
           </div>
         </div>
       </section>
-
-      <Link href="/fieldwork/concepts/morne" className="fw-concept" id="concepts">
-        <div className="fw-concept-image">
-          <Image
-            src="/images/morne-concept.jpg"
-            alt="A clear glass bottle labelled Morne, Dominica, still water"
-            width={1536}
-            height={1024}
-          />
-        </div>
-        <div className="fw-concept-panel">
-          <div className="fw-kicker">Concept 01 &middot; In development</div>
-          <h2 className="fw-concept-title serif-text">Morne</h2>
-          <p className="spec-text">A premium still water from Dominica.</p>
-          <span className="fw-link">View the concept</span>
-        </div>
-      </Link>
 
       <section className="spec-section" id="enquire">
         <div className="spec-label">Start a conversation</div>

@@ -4,11 +4,10 @@ import { SearchClient } from "@/components/SearchClient";
 
 export const metadata: Metadata = {
   title: "Search",
-  description: "Search DBGI's coverage of Dominican business, founders, and innovation.",
+  description: "Search DBGI's coverage of business in Dominica.",
   alternates: { canonical: "/search" },
 };
 
 export default function SearchPage() {
-  const articles = getSearchIndex();
-  return <SearchClient articles={articles} />;
+  return <SearchClient stories={getSearchIndex()} />;
 }

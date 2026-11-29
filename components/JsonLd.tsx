@@ -1,16 +1,16 @@
-import type { Article } from "@/types/content";
-import { SITE_URL, absoluteArticleUrl } from "@/lib/urls";
+import { sectorLabel, type Article } from "@/types/content";
+import { SITE_NAME, SITE_URL, absoluteArticleUrl } from "@/lib/urls";
 
 export function OrganizationJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "DBGI Platform",
+    name: SITE_NAME,
     alternateName: "Dominica Business Growth & Innovation",
     url: SITE_URL,
     logo: `${SITE_URL}/images/dbgi-favicon.png`,
     description:
-      "Weekly business news, founder stories, and sector coverage from Dominica and the wider Caribbean.",
+      "Business news, analysis and sector coverage from Dominica.",
   };
 
   return (
@@ -25,7 +25,7 @@ export function WebsiteJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "DBGI Platform",
+    name: SITE_NAME,
     url: SITE_URL,
     potentialAction: {
       "@type": "SearchAction",
@@ -48,17 +48,20 @@ export function ArticleJsonLd({ article }: { article: Article }) {
     "@type": "NewsArticle",
     headline: article.title,
     description: article.standfirst,
-    ...(article.heroImage && { image: [`${SITE_URL}${article.heroImage}`] }),
+    image: [`${SITE_URL}${article.heroImage ?? `/journal/${article.slug}/opengraph-image`}`],
     datePublished: article.date,
     dateModified: article.updated ?? article.date,
-    author: {
-      "@type": "Person",
-      name: article.author,
-      ...(article.authorRole ? { jobTitle: article.authorRole } : {}),
-    },
+    ...(article.sector && { articleSection: sectorLabel(article.sector) }),
+    author: article.author.startsWith("DBGI")
+      ? { "@type": "Organization", name: article.author, url: SITE_URL }
+      : {
+          "@type": "Person",
+          name: article.author,
+          ...(article.authorRole ? { jobTitle: article.authorRole } : {}),
+        },
     publisher: {
       "@type": "Organization",
-      name: "DBGI Platform",
+      name: SITE_NAME,
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/images/dbgi-favicon.png`,

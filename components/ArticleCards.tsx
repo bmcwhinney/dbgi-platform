@@ -1,86 +1,59 @@
-import Image from "next/image";
 import Link from "next/link";
-import { articleEyebrow, type Article } from "@/types/content";
+import { articleEyebrow, formatDate, type StoryCard } from "@/types/content";
 import { articleHref } from "@/lib/urls";
-import { ClockIcon, PlayIcon, StoreIcon, BulbIcon, LeafIcon, RocketIcon, BankIcon } from "./icons";
+import { ClockIcon } from "./icons";
+import { SectorIcon } from "./SectorIcon";
+import { StoryArt } from "./StoryArt";
 
-function PlayBadge() {
+function ReadMeta({ article, date = false }: { article: StoryCard; date?: boolean }) {
   return (
-    <div className="play-badge">
-      <PlayIcon /> Watch
+    <div className="read-meta">
+      <ClockIcon />
+      <span>
+        {date && `${formatDate(article.date, "short")} · `}
+        {article.readTime} read
+      </span>
     </div>
   );
 }
 
-export function LeadCard({ article }: { article: Article }) {
-  const href = articleHref(article);
+export function LeadCard({ article }: { article: StoryCard }) {
   return (
     <article className="lead-col card-link-target">
-      {article.heroImage && (
-        <div className="mid-image-placeholder">
-          {article.video && <PlayBadge />}
-          <Image
-            src={article.heroImage}
-            alt={article.heroImageAlt ?? ""}
-            width={800}
-            height={520}
-            priority
-          />
-        </div>
-      )}
+      <StoryArt story={article} sizes="(max-width: 768px) 100vw, 45vw" priority />
       <span className="eyebrow">{articleEyebrow(article)}</span>
       <h1 className="lead-headline">
-        <Link href={href} className="stretched-link">
+        <Link href={articleHref(article)} className="stretched-link">
           {article.title}
         </Link>
       </h1>
       <p className="lead-standfirst">{article.standfirst}</p>
-      <div className="read-meta">
-        <ClockIcon />
-        <span>{article.readTime} read</span>
-      </div>
+      <ReadMeta article={article} />
     </article>
   );
 }
 
-export function MidCard({ article }: { article: Article }) {
-  const href = articleHref(article);
+export function MidCard({ article }: { article: StoryCard }) {
   return (
     <div className="mid-story-block card-link-target">
-      {article.heroImage && (
-        <div className="mid-image-placeholder">
-          {article.video && <PlayBadge />}
-          <Image src={article.heroImage} alt={article.heroImageAlt ?? ""} width={640} height={420} />
-        </div>
-      )}
+      <StoryArt story={article} sizes="(max-width: 768px) 100vw, 35vw" priority />
       <span className="eyebrow">{articleEyebrow(article)}</span>
       <h2 className="mid-headline serif-text">
-        <Link href={href} className="stretched-link">
+        <Link href={articleHref(article)} className="stretched-link">
           {article.title}
         </Link>
       </h2>
       <p className="mid-standfirst">{article.standfirst}</p>
-      <div className="read-meta">
-        <ClockIcon />
-        <span>{article.readTime} read</span>
-      </div>
+      <ReadMeta article={article} />
     </div>
   );
 }
 
-const SECTOR_ICONS: Record<string, typeof StoreIcon> = {
-  energy: BulbIcon,
-  "food-and-agriculture": LeafIcon,
-  "infrastructure-and-connectivity": RocketIcon,
-  "finance-and-investment": BankIcon,
-};
-
-export function SideItem({ article }: { article: Article }) {
-  const Icon = (article.sector && SECTOR_ICONS[article.sector]) || StoreIcon;
+export function SideItem({ article }: { article: StoryCard }) {
   return (
     <Link href={articleHref(article)} className="side-item">
       <div className="side-icon-badge">
-        <Icon />
+        <SectorIcon sector={article.sector} />
       </div>
       <div className="side-content-block">
         <div className="side-title">{article.title}</div>
@@ -90,21 +63,10 @@ export function SideItem({ article }: { article: Article }) {
   );
 }
 
-export function BottomCard({ article }: { article: Article }) {
+export function BottomCard({ article }: { article: StoryCard }) {
   return (
     <article className="bottom-col card-link-target">
-      {article.heroImage && (
-        <div className="bottom-image">
-          {article.video && <PlayBadge />}
-          <Image
-            src={article.heroImage}
-            alt={article.heroImageAlt ?? ""}
-            width={960}
-            height={640}
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-        </div>
-      )}
+      <StoryArt story={article} sizes="(max-width: 768px) 100vw, 50vw" />
       <span className="eyebrow">{articleEyebrow(article)}</span>
       <h3 className="bottom-headline serif-text">
         <Link href={articleHref(article)} className="stretched-link">
@@ -116,22 +78,33 @@ export function BottomCard({ article }: { article: Article }) {
   );
 }
 
-export function ListingCard({ article }: { article: Article }) {
+/** Wide opening story for the Journal and sector pages. */
+export function FeatureCard({ article }: { article: StoryCard }) {
+  return (
+    <article className="feature-card card-link-target">
+      <StoryArt story={article} sizes="(max-width: 768px) 100vw, 60vw" priority large />
+      <div className="feature-copy">
+        <span className="eyebrow">{articleEyebrow(article)}</span>
+        <h2 className="feature-headline serif-text">
+          <Link href={articleHref(article)} className="stretched-link">
+            {article.title}
+          </Link>
+        </h2>
+        <p className="mid-standfirst">{article.standfirst}</p>
+        <ReadMeta article={article} date />
+      </div>
+    </article>
+  );
+}
+
+export function ListingCard({ article }: { article: StoryCard }) {
   return (
     <Link href={articleHref(article)} className="listing-card">
-      {article.heroImage && (
-        <div className="mid-image-placeholder">
-          {article.video && <PlayBadge />}
-          <Image src={article.heroImage} alt={article.heroImageAlt ?? ""} width={640} height={420} />
-        </div>
-      )}
+      <StoryArt story={article} />
       <span className="eyebrow">{articleEyebrow(article)}</span>
       <h3 className="listing-card-headline serif-text">{article.title}</h3>
-      {!article.heroImage && <p className="listing-card-standfirst">{article.standfirst}</p>}
-      <div className="read-meta">
-        <ClockIcon />
-        <span>{article.readTime} read</span>
-      </div>
+      <p className="listing-card-standfirst">{article.standfirst}</p>
+      <ReadMeta article={article} date />
     </Link>
   );
 }

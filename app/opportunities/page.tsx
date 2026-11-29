@@ -80,9 +80,9 @@ export default function OpportunitiesPage() {
         <div className="spec-label">Published briefs</div>
         <p className="spec-lede serif-text">No brief has been published yet.</p>
         <p className="spec-text">
-          A brief appears here only when it meets the standard below. The first proposition being
-          worked up is <Link href="/fieldwork/concepts/morne">Morne</Link>, a premium water concept
-          from Fieldwork Dominica, DBGI&apos;s advisory and venture development arm.
+          A brief appears here only when it meets the standard below. Until then, the{" "}
+          <Link href="/projects">project tracker</Link> follows what is being built on the island
+          and <Link href="/sectors">Sectors</Link> gathers the reporting by industry.
         </p>
       </section>
 

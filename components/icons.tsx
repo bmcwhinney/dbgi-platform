@@ -168,3 +168,23 @@ export function BankIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function NewsIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className} aria-hidden="true">
+      <path d="M4 5h13v14H6a2 2 0 0 1-2-2z" />
+      <path d="M17 9h3v8a2 2 0 0 1-4 0" />
+      <line x1="7.5" y1="9" x2="13.5" y2="9" />
+      <line x1="7.5" y1="12.5" x2="13.5" y2="12.5" />
+      <line x1="7.5" y1="16" x2="11" y2="16" />
+    </svg>
+  );
+}
+
+export function BookmarkIcon({ className }: IconProps) {
+  return (
+    <svg {...base} width={16} height={16} className={className} aria-hidden="true">
+      <path d="M6 4h12v17l-6-4.5L6 21z" />
+    </svg>
+  );
+}

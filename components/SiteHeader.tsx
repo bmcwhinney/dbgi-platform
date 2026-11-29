@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon, SearchIcon, CloseIcon } from "./icons";
+import { SavedLink } from "./SavedLink";
 import { NAV, SECTORS } from "@/types/content";
 
 // Height of the pinned top strip; keep in step with --top-bar-h in globals.css.
@@ -83,7 +84,7 @@ export function SiteHeader() {
           <Link href="/search" className="top-icon" aria-label="Search">
             <SearchIcon />
           </Link>
-          <button className="login-text">Log in</button>
+          <SavedLink />
           <a href="#newsletter" className="subscribe-btn">
             Subscribe
           </a>
@@ -96,6 +97,7 @@ export function SiteHeader() {
             className="masthead-dispatch-img"
             src="/images/reporting-from-portsmouth.png"
             alt="Illustration of a coconut pen"
+            loading="eager"
             width={96}
             height={90}
           />
@@ -114,6 +116,7 @@ export function SiteHeader() {
             className="masthead-dispatch-img"
             src="/images/founder-dispatch-parrot.png"
             alt="Sisserou parrot carrying a dispatch envelope"
+            loading="eager"
             width={96}
             height={75}
           />
@@ -158,6 +161,9 @@ export function SiteHeader() {
               <Link href="/journal/format/profile" className="nav-drawer-link small">
                 People
               </Link>
+              <Link href="/projects" className="nav-drawer-link small">
+                Project tracker
+              </Link>
             </nav>
 
             <div className="nav-drawer-group-label">Sectors</div>
@@ -178,15 +184,15 @@ export function SiteHeader() {
               <Link href="/fieldwork" className="nav-drawer-link">
                 Fieldwork
               </Link>
-              <Link href="/fieldwork/concepts/morne" className="nav-drawer-link small">
-                Morne
-              </Link>
             </nav>
 
             <div className="nav-drawer-group-label">More</div>
             <nav>
               <Link href="/search" className="nav-drawer-link small">
                 Search
+              </Link>
+              <Link href="/saved" className="nav-drawer-link small">
+                Saved stories
               </Link>
               <Link href="/about" className="nav-drawer-link small">
                 About DBGI
