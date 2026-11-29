@@ -1057,25 +1057,31 @@ a.eyebrow:hover {
   border-top: 1px solid var(--rule);
 }
 
+/* Bird and copy sit together as one group, centred in the box */
 .newsletter-block {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  display: flex;
   align-items: center;
-  gap: 48px;
-  padding: 44px 56px;
+  justify-content: center;
+  gap: 64px;
+  padding: 36px 56px;
   background: var(--coral-wash);
   border-radius: 6px;
 }
 
 .newsletter-art {
-  display: flex;
-  justify-content: center;
+  flex: 0 1 300px;
+  min-width: 0;
 }
 
 .newsletter-art img {
+  display: block;
   width: 100%;
-  max-width: 240px;
   height: auto;
+}
+
+.newsletter-copy {
+  flex: 0 1 540px;
+  min-width: 0;
 }
 
 .newsletter-heading {
@@ -1084,6 +1090,7 @@ a.eyebrow:hover {
   line-height: 1.15;
   letter-spacing: -0.01em;
   margin-bottom: 10px;
+  text-wrap: balance;
 }
 
 .newsletter-text {
@@ -1096,7 +1103,6 @@ a.eyebrow:hover {
 .newsletter-form {
   display: flex;
   gap: 12px;
-  max-width: 520px;
 }
 
 .newsletter-form input {
@@ -1143,17 +1149,19 @@ a.subscribe-btn {
   }
 
   .newsletter-block {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
     padding: 28px 20px;
   }
 
-  .newsletter-art {
-    justify-content: flex-start;
+  .newsletter-art,
+  .newsletter-copy {
+    flex: none;
   }
 
   .newsletter-art img {
-    max-width: 120px;
+    max-width: 150px;
   }
 
   .newsletter-heading {

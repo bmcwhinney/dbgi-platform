@@ -17,10 +17,11 @@ export function NewsletterBlock() {
       <div className="newsletter-block">
         <div className="newsletter-art">
           <Image
-            src="/images/founder-dispatch-parrot.png"
+            src="/images/newsletter-parrot.png"
             alt=""
-            width={320}
-            height={250}
+            width={892}
+            height={780}
+            sizes="(max-width: 768px) 150px, 300px"
           />
         </div>
         <div className="newsletter-copy">
