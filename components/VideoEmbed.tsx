@@ -29,6 +29,9 @@ export function VideoEmbed({
         aspectRatio: "16 / 9",
         display: "block",
         fontFamily: "var(--font-public-sans, 'Public Sans'), sans-serif",
+        // The cover picture fills the frame, so the paused video never shows around it.
+        "--media-object-fit": "cover",
+        "--media-object-position": "50% 55%",
       }}
     />
   );
