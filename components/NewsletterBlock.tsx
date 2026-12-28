@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Image from "next/image";
+import { Stamp } from "./Stamp";
 
 export function NewsletterBlock() {
   const [submitted, setSubmitted] = useState(false);
@@ -16,13 +16,7 @@ export function NewsletterBlock() {
     <section className="newsletter" id="newsletter" aria-labelledby="newsletter-heading">
       <div className="newsletter-row">
         <div className="newsletter-art">
-          <Image
-            src="/images/newsletter-parrot.png"
-            alt=""
-            width={892}
-            height={780}
-            sizes="(max-width: 720px) 170px, 30vw"
-          />
+          <Stamp />
         </div>
         <div className="newsletter-copy">
           <h2 id="newsletter-heading">Business news from the nature isle</h2>
