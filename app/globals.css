@@ -59,6 +59,7 @@
   --bar-h: 64px;
   --nav-h: 52px;
   --pinned: calc(var(--bar-h) + var(--nav-h)); /* height of everything pinned to the top */
+  --tuck: 2px; /* how far each pinned strip sits under the one above, so the page never shows between them */
 
   --ease: 0.2s ease;
 }
@@ -349,21 +350,21 @@ input:focus-visible {
   color: var(--text-2);
 }
 
+/* Once pinned, its top line slides under the strip above, which has a line of its own */
 .nav-strip {
   position: sticky;
-  top: var(--bar-h);
+  top: calc(var(--bar-h) - var(--tuck));
   z-index: 50;
   display: flex;
   justify-content: center;
   gap: 40px;
-  height: var(--nav-h);
-  padding: 0 var(--inset);
+  height: calc(var(--nav-h) + var(--tuck));
+  margin-top: calc(-1 * var(--tuck));
+  padding: var(--tuck) var(--inset) 0;
   background: var(--paper);
   border-top: 1px solid var(--line);
   border-bottom: 2px solid var(--ink);
 }
-
-.nav-strip.is-docked { border-top-color: transparent; }
 
 .nav-strip a {
   display: inline-flex;
@@ -1195,10 +1196,10 @@ a.card:hover .card-title,
   .with-contents { grid-template-columns: minmax(0, 1fr); gap: 0; }
 
   .contents {
-    top: var(--pinned);
+    top: calc(var(--pinned) - var(--tuck));
     z-index: 40;
-    margin: 0 calc(var(--gutter) * -1) 28px;
-    padding: 0;
+    margin: calc(-1 * var(--tuck)) calc(var(--gutter) * -1) 28px;
+    padding: var(--tuck) 0 0;
     background: var(--paper);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);

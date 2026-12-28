@@ -16,29 +16,19 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [markVisible, setMarkVisible] = useState(false);
-  const [navDocked, setNavDocked] = useState(false);
-  const mastheadRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // The compact mark takes over as the masthead logo passes under the top strip,
-  // and the nav ribbon docks once the whole masthead has gone.
+  // The compact mark takes over as the masthead logo passes under the top strip.
   useEffect(() => {
-    const masthead = mastheadRef.current;
     const logo = logoRef.current;
-    if (!masthead || !logo) return;
+    if (!logo) return;
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.target === logo) setMarkVisible(!entry.isIntersecting);
-          else setNavDocked(!entry.isIntersecting);
-        }
-      },
+      (entries) => setMarkVisible(!entries[entries.length - 1].isIntersecting),
       { rootMargin: `-${TOP_BAR_HEIGHT}px 0px 0px 0px` },
     );
-    observer.observe(masthead);
     observer.observe(logo);
     return () => observer.disconnect();
   }, []);
@@ -105,7 +95,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <section className="masthead-row" ref={mastheadRef}>
+      <section className="masthead-row">
         <aside className="masthead-aside left">
           <Image
             src="/images/reporting-from-portsmouth.png"
@@ -136,7 +126,7 @@ export function SiteHeader() {
         </aside>
       </section>
 
-      <nav className={navDocked ? "nav-strip is-docked" : "nav-strip"} aria-label="Main navigation">
+      <nav className="nav-strip" aria-label="Main navigation">
         {NAV.map((item) => (
           <Link
             key={item.href}
