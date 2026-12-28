@@ -34,8 +34,8 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
   const article = getArticle(slug);
   if (!article) return new Response("Not found", { status: 404 });
 
-  const hero = article.heroImage && !article.placeholder ? await heroData(article.heroImage) : null;
-  const figure = article.placeholder ? undefined : article.figures?.[0];
+  const hero = article.heroImage ? await heroData(article.heroImage) : null;
+  const figure = article.figures?.[0];
   const font = await loadFont("Newsreader", 700);
   const long = article.title.length > 80;
 

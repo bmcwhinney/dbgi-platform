@@ -1,4 +1,4 @@
-import { getReportedArticles } from "@/lib/articles";
+import { getAllArticles } from "@/lib/articles";
 import { SITE_NAME, SITE_URL, articleHref } from "@/lib/urls";
 import { articleEyebrow } from "@/types/content";
 
@@ -14,7 +14,7 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-  const articles = getReportedArticles();
+  const articles = getAllArticles();
 
   const items = articles
     .map((article) => {

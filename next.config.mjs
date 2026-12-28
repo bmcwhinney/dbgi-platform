@@ -1,6 +1,5 @@
 // Links shared before the current site structure.
 const LEGACY_SECTIONS = "news|founders|island-life|ideation-hub";
-const LEGACY_OPPORTUNITY_STORIES = ["businesses-registered-167", "founder-grant-fund", "resilience-bonds"];
 const LEGACY_SECTORS = {
   "clean-energy": "/sectors/energy",
   agribusiness: "/sectors/food-and-agriculture",
@@ -24,11 +23,6 @@ const nextConfig = {
     return [
       { source: `/:section(${LEGACY_SECTIONS})`, destination: "/journal", permanent: true },
       { source: `/:section(${LEGACY_SECTIONS})/:slug`, destination: "/journal/:slug", permanent: true },
-      ...LEGACY_OPPORTUNITY_STORIES.map((slug) => ({
-        source: `/opportunities/${slug}`,
-        destination: `/journal/${slug}`,
-        permanent: true,
-      })),
       ...Object.entries(LEGACY_SECTORS).map(([slug, destination]) => ({
         source: `/sector/${slug}`,
         destination,

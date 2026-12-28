@@ -1,12 +1,16 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import type { StoryCard } from "@/types/content";
-import { useSaved } from "@/lib/saved";
+import { pruneSaved, useSaved } from "@/lib/saved";
 import { Card } from "./ArticleCards";
 
 export function SavedList({ stories }: { stories: StoryCard[] }) {
   const saved = useSaved();
+
+  useEffect(() => pruneSaved(stories.map((s) => s.slug)), [stories]);
+
   const list = saved
     .map((slug) => stories.find((s) => s.slug === slug))
     .filter((s): s is StoryCard => Boolean(s));

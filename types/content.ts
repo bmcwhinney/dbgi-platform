@@ -98,8 +98,6 @@ export interface ArticleFrontmatter {
   keyPoints?: string[];
   // Open questions shown as "What we are watching" below the body.
   watching?: string[];
-  // Unsourced placeholder copy: opens at its own address, but is not listed anywhere.
-  placeholder?: boolean;
 }
 
 export interface Article extends ArticleFrontmatter {
@@ -122,7 +120,6 @@ export type StoryCard = Pick<
   | "heroImageAlt"
   | "video"
   | "figures"
-  | "placeholder"
 >;
 
 /** Keeps a number with the word that belongs to it, so a headline never breaks as "1 / January". */

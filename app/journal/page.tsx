@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getReportedArticles } from "@/lib/articles";
+import { getAllArticles } from "@/lib/articles";
 import { JournalListing } from "@/components/JournalListing";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export default function JournalPage() {
     <JournalListing
       title="Journal"
       intro="News, analysis and briefings on business and investment in Dominica."
-      articles={getReportedArticles()}
+      articles={getAllArticles()}
     />
   );
 }

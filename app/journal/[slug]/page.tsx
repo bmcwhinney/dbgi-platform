@@ -51,7 +51,6 @@ export async function generateMetadata({
       title: article.title,
       description: article.standfirst,
     },
-    ...(article.placeholder && { robots: { index: false } }),
   };
 }
 
@@ -62,12 +61,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const related = getRelatedArticles(article);
   const project = getProjectByStory(article.slug);
-  const hero = article.placeholder ? undefined : article.heroImage;
+  const hero = article.heroImage;
 
   return (
     <main>
       <article>
-        {!article.placeholder && <ArticleJsonLd article={article} />}
+        <ArticleJsonLd article={article} />
         <ReadingProgress targetId="story-body" />
 
         <header className="article-head">

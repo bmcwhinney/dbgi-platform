@@ -73,10 +73,6 @@ Images go in `public/images/`.
 - **Contact, Legal, Privacy**: plain text in the footer until the pages exist (`components/SiteFooter.tsx`).
 - **Domain**: every share link, feed entry and canonical tag uses `SITE_URL` in `lib/urls.ts`. Change that line when the custom domain points here.
 
-## Placeholder copy
-
-Seven files in `content/articles/` have invented figures and no sources: the business registrations, founder grant fund, eco-luxury resorts, accelerator seed rounds, resilience bonds, financial services and office-hours pieces. Each is marked `placeholder: true`: it opens at its own address but is not listed, recommended, syndicated or indexed. Remove the flag once a piece is sourced.
-
 ## Running and deploying
 
 ```bash

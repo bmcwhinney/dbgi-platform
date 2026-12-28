@@ -44,17 +44,12 @@ export function getAllArticles(): Article[] {
   return loadArticles();
 }
 
-/** Everything the site lists. Placeholder copy opens only at its own address. */
-export function getReportedArticles(): Article[] {
-  return loadArticles().filter((a) => !a.placeholder);
-}
-
 export function getArticlesByFormat(format: FormatSlug): Article[] {
-  return getReportedArticles().filter((a) => a.format === format);
+  return getAllArticles().filter((a) => a.format === format);
 }
 
 export function getArticlesBySector(sector: SectorSlug): Article[] {
-  return getReportedArticles().filter((a) => a.sector === sector);
+  return getAllArticles().filter((a) => a.sector === sector);
 }
 
 export function getArticle(slug: string): Article | undefined {
@@ -92,7 +87,7 @@ export interface HomepageLayout {
  * The side list takes the newest of whatever is left.
  */
 export function getHomepageLayout(): HomepageLayout {
-  const sorted = getReportedArticles();
+  const sorted = getAllArticles();
 
   const lead = sorted.find((a) => a.featured) ?? sorted[0];
   const afterLead = sorted.filter((a) => a.slug !== lead?.slug);
@@ -112,7 +107,7 @@ export function getHomepageLayout(): HomepageLayout {
 
 /** Same sector, then same format, then the newest of the rest. Placeholders are never offered. */
 export function getRelatedArticles(article: Article, limit = 3): Article[] {
-  const all = getReportedArticles().filter((a) => a.slug !== article.slug);
+  const all = getAllArticles().filter((a) => a.slug !== article.slug);
 
   const bySector = article.sector ? all.filter((a) => a.sector === article.sector) : [];
   const byFormat = all.filter((a) => a.format === article.format && !bySector.includes(a));
@@ -134,7 +129,6 @@ export function toStoryCard(a: Article): StoryCard {
     heroImageAlt: a.heroImageAlt,
     video: a.video,
     figures: a.figures,
-    placeholder: a.placeholder,
   };
 }
 
@@ -143,7 +137,7 @@ export interface SearchableStory extends StoryCard {
 }
 
 export function getSearchIndex(): SearchableStory[] {
-  return getReportedArticles().map((a) => ({
+  return getAllArticles().map((a) => ({
     ...toStoryCard(a),
     text: a.content
       .replace(/<[^>]+>/g, " ")

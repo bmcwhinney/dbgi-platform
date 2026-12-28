@@ -49,6 +49,11 @@ export function toggleSaved(slug: string) {
   window.dispatchEvent(new Event(EVENT));
 }
 
+/** Drops saved stories that are no longer published, so the count stays true. */
+export function pruneSaved(published: string[]) {
+  read().filter((slug) => !published.includes(slug)).forEach(toggleSaved);
+}
+
 export function useSaved(): string[] {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
