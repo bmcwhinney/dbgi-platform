@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon, SearchIcon, CloseIcon } from "./icons";
+import { Logo } from "./Logo";
 import { SavedLink } from "./SavedLink";
 import { FORMATS, NAV, SECTORS } from "@/types/content";
 
@@ -53,11 +54,15 @@ export function SiteHeader() {
     };
     const menuButton = menuRef.current;
     document.addEventListener("keydown", onKey);
+    // Holding the page still removes its scroll bar; keep that width so nothing shifts sideways.
+    const scrollBar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    document.body.style.paddingRight = `${scrollBar}px`;
     closeRef.current?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
       menuButton?.focus({ preventScroll: true });
     };
   }, [drawerOpen]);
@@ -76,17 +81,20 @@ export function SiteHeader() {
             <MenuIcon />
             <span className="menu-word">Menu</span>
           </button>
-          <Link href="/about" className="bar-link top-links">
+          <Link href="/search" className="bar-link phone-only" aria-label="Search">
+            <SearchIcon />
+          </Link>
+          <Link href="/about" className="bar-link not-phone">
             About
           </Link>
         </div>
         <div className="top-middle">
           <Link href="/" className="top-mark" aria-label="DBGI home">
-            DBGI
+            <Logo />
           </Link>
         </div>
         <div className="top-right">
-          <Link href="/search" className="bar-link" aria-label="Search">
+          <Link href="/search" className="bar-link not-phone" aria-label="Search">
             <SearchIcon />
             <span className="menu-word">Search</span>
           </Link>
@@ -110,8 +118,8 @@ export function SiteHeader() {
         </aside>
 
         <div className="masthead-brand">
-          <Link href="/" className="masthead-logo" ref={logoRef}>
-            DBGI
+          <Link href="/" className="masthead-logo" ref={logoRef} aria-label="DBGI home">
+            <Logo />
           </Link>
           <p className="masthead-tagline">Dominica Business Growth &amp; Innovation</p>
         </div>
@@ -145,7 +153,9 @@ export function SiteHeader() {
           <div className="nav-drawer-overlay" onClick={() => setDrawerOpen(false)} />
           <div className="nav-drawer" role="dialog" aria-modal="true" aria-label="Site menu">
             <div className="nav-drawer-header">
-              <span className="nav-drawer-logo">DBGI</span>
+              <Link href="/" className="nav-drawer-logo" aria-label="DBGI home">
+                <Logo />
+              </Link>
               <button
                 ref={closeRef}
                 className="nav-drawer-close"
@@ -173,7 +183,7 @@ export function SiteHeader() {
               ))}
             </nav>
 
-            <nav className="nav-drawer-group" aria-label="In the Journal">
+            <nav className="nav-drawer-group pairs" aria-label="In the Journal">
               <div className="nav-drawer-label">In the Journal</div>
               {FORMATS.map((format) => (
                 <Link key={format.slug} href={`/journal/format/${format.slug}`}>
@@ -182,8 +192,7 @@ export function SiteHeader() {
               ))}
             </nav>
 
-            <nav className="nav-drawer-group" aria-label="More">
-              <Link href="/search">Search</Link>
+            <nav className="nav-drawer-group pairs" aria-label="More">
               <Link href="/saved">Saved stories</Link>
               <Link href="/about">About DBGI</Link>
             </nav>

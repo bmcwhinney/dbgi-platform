@@ -125,13 +125,22 @@ export type StoryCard = Pick<
   | "placeholder"
 >;
 
+/** Keeps a number with the word that belongs to it, so a headline never breaks as "1 / January". */
+export function typeset(text: string): string {
+  return text.replace(
+    /(\d) (January|February|March|April|May|June|July|August|September|October|November|December|percent|million|billion|km|kilometres|minutes|MW)\b/g,
+    "$1\u00a0$2",
+  );
+}
+
 export function formatDate(value: string, month: "long" | "short" = "long"): string {
-  return new Date(value).toLocaleDateString("en-GB", {
+  const date = new Date(value).toLocaleDateString("en-GB", {
     year: "numeric",
     month,
     day: "numeric",
     timeZone: "UTC",
   });
+  return date.replace(" ", "\u00a0"); // the day stays with its month
 }
 
 export interface ViewpointFrontmatter {

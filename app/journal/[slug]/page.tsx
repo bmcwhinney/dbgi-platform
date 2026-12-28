@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllArticles, getArticle, getRelatedArticles } from "@/lib/articles";
-import { formatDate, formatLabel, sectorLabel } from "@/types/content";
+import { formatDate, formatLabel, sectorLabel, typeset } from "@/types/content";
 import { getProjectByStory } from "@/lib/projects";
 import { FigureStrip } from "@/components/FigureStrip";
 import { ReadingProgress } from "@/components/ReadingProgress";
@@ -80,8 +80,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             )}
             {formatLabel(article.format)}
           </span>
-          <h1>{article.title}</h1>
-          <p className="article-standfirst">{article.standfirst}</p>
+          <h1>{typeset(article.title)}</h1>
+          <p className="article-standfirst">{typeset(article.standfirst)}</p>
 
           <div className="article-bar">
             <div>
@@ -132,7 +132,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div className="box-label">In brief</div>
               <ul>
                 {article.keyPoints.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point}>{typeset(point)}</li>
                 ))}
               </ul>
             </aside>

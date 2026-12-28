@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Newsreader, Public_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -22,6 +22,11 @@ const publicSans = Public_Sans({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#FCFBFA",
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -29,23 +34,19 @@ export const metadata: Metadata = {
     template: "%s | DBGI",
   },
   description: SITE_DESCRIPTION,
-  icons: {
-    icon: "/images/dbgi-favicon.png",
-    apple: "/images/dbgi-favicon.png",
-  },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: [{ url: "/images/dbgi-og-v2.jpg", width: 1200, height: 1200 }],
+    images: [{ url: "/brand/dbgi-share.png", width: 1200, height: 630 }],
     url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: ["/images/dbgi-og-v2.jpg"],
+    images: ["/brand/dbgi-share.png"],
   },
   alternates: {
     canonical: "/",

@@ -2,13 +2,18 @@ import path from "node:path";
 import sharp from "sharp";
 import { ImageResponse } from "next/og";
 import { getAllArticles, getArticle } from "@/lib/articles";
-import { articleEyebrow } from "@/types/content";
+import { articleEyebrow, typeset } from "@/types/content";
+import { LOGO } from "@/lib/logo";
 import { loadFont } from "@/lib/og-font";
+import { logoDataUri } from "@/lib/og-logo";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "DBGI";
 export const dynamicParams = false;
+
+const LOGO_WIDTH = 150;
+const LOGO_HEIGHT = Math.round((LOGO_WIDTH * LOGO.height) / LOGO.width);
 
 export function generateStaticParams() {
   return getAllArticles().map((article) => ({ slug: article.slug }));
@@ -49,14 +54,15 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
             color: "#06120B",
           }}
         >
-          <div style={{ display: "flex", fontSize: 44, letterSpacing: 8, color: "#009A44" }}>DBGI</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoDataUri("#009A44")} alt="" width={LOGO_WIDTH} height={LOGO_HEIGHT} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ width: 72, height: 6, background: "#F24C27", marginBottom: 22 }} />
             <div style={{ display: "flex", fontSize: 25, color: "#C23A18", marginBottom: 14 }}>
               {articleEyebrow(article)}
             </div>
             <div style={{ display: "flex", fontSize: long ? 46 : 54, lineHeight: 1.12 }}>
-              {article.title}
+              {typeset(article.title)}
             </div>
           </div>
         </div>
@@ -79,7 +85,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
           >
             <div style={{ display: "flex", fontSize: 104, lineHeight: 1 }}>{figure?.value ?? "DBGI"}</div>
             <div style={{ display: "flex", fontSize: 32, lineHeight: 1.25, marginTop: 22, color: "#9BBA87" }}>
-              {figure?.label ?? "Dominica Business Growth & Innovation"}
+              {figure ? typeset(figure.label) : "Dominica Business Growth & Innovation"}
             </div>
           </div>
         )}

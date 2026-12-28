@@ -8,7 +8,7 @@ export function OrganizationJsonLd() {
     name: SITE_NAME,
     alternateName: "Dominica Business Growth & Innovation",
     url: SITE_URL,
-    logo: `${SITE_URL}/images/dbgi-favicon.png`,
+    logo: `${SITE_URL}/brand/dbgi-icon-512.png`,
     description:
       "Business and investment news, data and analysis from Dominica.",
   };
@@ -64,7 +64,7 @@ export function ArticleJsonLd({ article }: { article: Article }) {
       name: SITE_NAME,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/images/dbgi-favicon.png`,
+        url: `${SITE_URL}/brand/dbgi-icon-512.png`,
       },
     },
     mainEntityOfPage: {

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { SECTORS } from "@/types/content";
+import { ScrollNav } from "./ScrollNav";
 
 export function SectorNav({ active }: { active?: string }) {
   return (
-    <nav className="sector-nav" aria-label="Sectors">
+    <ScrollNav className="sector-nav" label="Sectors">
       <span className="sector-nav-label">Sectors</span>
       {SECTORS.map((sector) => (
         <Link
@@ -15,6 +16,6 @@ export function SectorNav({ active }: { active?: string }) {
           {sector.label}
         </Link>
       ))}
-    </nav>
+    </ScrollNav>
   );
 }

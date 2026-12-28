@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { StoryCard } from "@/types/content";
+import { typeset, type StoryCard } from "@/types/content";
 import { PlayIcon } from "./icons";
 import { SectorIcon } from "./SectorIcon";
 
@@ -47,7 +47,7 @@ export function StoryArt({
       {figure && (
         <div>
           <div className="plate-value">{figure.value}</div>
-          <div className="plate-label">{figure.label}</div>
+          <div className="plate-label">{typeset(figure.label)}</div>
           {large && more.length > 0 && (
             <div className="plate-more">
               {more.slice(0, 3).map((f) => (

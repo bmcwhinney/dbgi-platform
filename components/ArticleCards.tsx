@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { articleEyebrow, formatDate, type Article, type StoryCard } from "@/types/content";
+import { articleEyebrow, formatDate, typeset, type Article, type StoryCard } from "@/types/content";
 import { articleHref } from "@/lib/urls";
 import { StoryArt } from "./StoryArt";
 
@@ -18,13 +18,13 @@ export function LeadCard({ article }: { article: Article }) {
       <StoryArt story={article} sizes="(max-width: 720px) 100vw, 45vw" priority large />
       <span className="eyebrow">{articleEyebrow(article)}</span>
       <h1>
-        <Link href={articleHref(article)}>{article.title}</Link>
+        <Link href={articleHref(article)}>{typeset(article.title)}</Link>
       </h1>
-      <p className="lead-text">{article.standfirst}</p>
+      <p className="lead-text">{typeset(article.standfirst)}</p>
       {article.keyPoints && (
         <ul className="lead-points">
           {article.keyPoints.map((point) => (
-            <li key={point}>{point}</li>
+            <li key={point}>{typeset(point)}</li>
           ))}
         </ul>
       )}
@@ -41,9 +41,9 @@ export function FeatureCard({ article }: { article: StoryCard }) {
       <div>
         <span className="eyebrow">{articleEyebrow(article)}</span>
         <h2>
-          <Link href={articleHref(article)}>{article.title}</Link>
+          <Link href={articleHref(article)}>{typeset(article.title)}</Link>
         </h2>
-        <p>{article.standfirst}</p>
+        <p>{typeset(article.standfirst)}</p>
         <Meta article={article} />
       </div>
     </article>
@@ -65,9 +65,9 @@ export function Card({
       <StoryArt story={article} priority={priority} />
       <span className="eyebrow">{articleEyebrow(article)}</span>
       <h3 className="card-title">
-        <Link href={articleHref(article)}>{article.title}</Link>
+        <Link href={articleHref(article)}>{typeset(article.title)}</Link>
       </h3>
-      <p className={fullText ? "card-text" : "card-text clamp"}>{article.standfirst}</p>
+      <p className={fullText ? "card-text" : "card-text clamp"}>{typeset(article.standfirst)}</p>
       <Meta article={article} />
     </article>
   );
@@ -76,7 +76,7 @@ export function Card({
 export function SideItem({ article }: { article: StoryCard }) {
   return (
     <Link href={articleHref(article)} className="side-item">
-      <div className="side-title">{article.title}</div>
+      <div className="side-title">{typeset(article.title)}</div>
       <div className="side-sub">{articleEyebrow(article)}</div>
     </Link>
   );

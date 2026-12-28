@@ -7,7 +7,7 @@ import { BookmarkIcon } from "./icons";
 export function SavedLink() {
   const count = useSaved().length;
   return (
-    <Link href="/saved" className="bar-link">
+    <Link href="/saved" className="bar-link not-phone">
       <BookmarkIcon />
       Saved
       {count > 0 && <span className="saved-count">{count}</span>}
