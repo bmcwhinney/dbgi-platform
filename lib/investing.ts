@@ -100,8 +100,8 @@ export const GUIDE: GuideEntry[] = [
       { label: "Last facility", value: "554 businesses helped" },
     ],
     source: {
-      label: "The Rio Times, 22 December 2026",
-      url: "https://www.riotimesonline.com/dominica-aid-bank-small-business-loans-2026",
+      label: "WIC News, 22 December 2026",
+      url: "https://wicnews.com/dominica/dominica-four-ministers-sworn-into-cabinet-pm-skerrit-urges-greater-accountability-and-efficiency",
     },
     story: { label: "What changes on 1 January", href: "/journal/what-changes-1-january-2027" },
   },
