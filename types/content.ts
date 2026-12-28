@@ -1,8 +1,9 @@
 export const NAV = [
   { href: "/journal", label: "Journal" },
   { href: "/sectors", label: "Sectors" },
-  { href: "/opportunities", label: "Opportunities" },
-  { href: "/fieldwork", label: "Fieldwork" },
+  { href: "/projects", label: "Projects" },
+  { href: "/data", label: "Data" },
+  { href: "/investing", label: "Investing" },
 ] as const;
 
 // `label` names a single article; `series` names the collection in the Journal.
@@ -97,7 +98,7 @@ export interface ArticleFrontmatter {
   keyPoints?: string[];
   // Open questions shown as "What we are watching" below the body.
   watching?: string[];
-  // Unsourced placeholder copy: stays in the Journal, but is never recommended or syndicated.
+  // Unsourced placeholder copy: opens at its own address, but is not listed anywhere.
   placeholder?: boolean;
 }
 

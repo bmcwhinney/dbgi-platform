@@ -2,19 +2,19 @@ import type { SectorSlug } from "@/types/content";
 import type { ChartId } from "./charts";
 
 // The project tracker. Update an entry when an official figure changes, then move CHECKED forward.
-export const PROJECTS_CHECKED = "2026-11-29";
+export const PROJECTS_CHECKED = "2026-12-28";
 
 export interface Project {
   slug: string;
   name: string;
   place: string;
   sector: SectorSlug;
-  status: "Under construction" | "Operating";
+  status: "Operating" | "Under construction" | "Planned";
   summary: string;
   headline: { value: string; label: string };
   facts: { label: string; value: string }[];
   next: string;
-  story: string;
+  story?: string;
   chart?: ChartId;
   source: { label: string; url: string };
 }
@@ -52,11 +52,11 @@ export const PROJECTS: Project[] = [
     headline: { value: "43%", label: "Share of electricity, June 2026" },
     facts: [
       { label: "Capacity", value: "10 MW" },
-      { label: "Commercial operation", value: "Reported August 2026" },
+      { label: "Commercial operation", value: "Since the end of July 2026" },
       { label: "Expected output", value: "59.6 GWh in 2026, about half of demand" },
       { label: "Purchase agreement", value: "25 years, with DOMLEC" },
     ],
-    next: "The effect on tariffs, and further prospects in the north of the island.",
+    next: "The effect on tariffs, and a further 5 megawatts now being planned.",
     story: "hot-springs-powering-islands-ambitions",
     chart: "electricity-mix",
     source: {
@@ -76,13 +76,53 @@ export const PROJECTS: Project[] = [
       { label: "Length", value: "6.6 km" },
       { label: "Ride", value: "About 20 minutes one way" },
       { label: "Employment", value: "More than 360, August 2025" },
+      { label: "Capacity", value: "Up to 1,000 visitors an hour, planned" },
       { label: "Bookings", value: "Waitlist open" },
     ],
     next: "A confirmed opening date and a ticket price.",
     story: "cable-car-boiling-lake",
     source: {
-      label: "Dominica Cable Car, project website (accessed 29 November 2026)",
+      label: "Dominica Cable Car, project website (accessed 28 December 2026)",
       url: "https://dominicacablecar.com/",
+    },
+  },
+  {
+    slug: "cabrits-marina",
+    name: "Cabrits Marina",
+    place: "Portsmouth",
+    sector: "tourism-and-hospitality",
+    status: "Under construction",
+    summary: "A 105-berth marina and boatyard for yachts of up to 46 metres.",
+    headline: { value: "End of 2027", label: "Expected completion" },
+    facts: [
+      { label: "Work began", value: "October 2024" },
+      { label: "Berths", value: "105, planned" },
+      { label: "Employment", value: "At least 300 permanent jobs, projected" },
+      { label: "Budget 2026/27", value: "EC$40 million allocated" },
+    ],
+    next: "Berth bookings, and terms for the shops and restaurants on the waterfront.",
+    source: {
+      label: "Dominica News (7 December 2026) and the 2026/27 budget address",
+      url: "https://www.dominicanews.dm/news/dominicas-cabrits-marina-expected-to-open-by-end-of-2027",
+    },
+  },
+  {
+    slug: "roseau-cruise-village",
+    name: "Roseau cruise pier and village",
+    place: "Roseau and Woodbridge Bay",
+    sector: "tourism-and-hospitality",
+    status: "Planned",
+    summary: "A longer cruise berth and a visitor village, to be paid for by a private partner.",
+    headline: { value: "US$75m", label: "Agreement to be signed, per the prime minister" },
+    facts: [
+      { label: "Structure", value: "Public-private partnership" },
+      { label: "Finance", value: "Foreign direct investment only, per the budget" },
+      { label: "Agreement", value: "Was expected by October 2026" },
+    ],
+    next: "Confirmation that the agreement has been signed, and with whom.",
+    source: {
+      label: "DBS Radio (3 September 2026) and the 2026/27 budget address",
+      url: "https://dbcradio.net/a-75-million-us-dollar-agreement-to-be-signed-for-the-construction-of-a-new-cruise-village/",
     },
   },
 ];

@@ -4,54 +4,52 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "DBGI is a business publication and intelligence platform focused on Dominica, and home to Fieldwork Dominica, its advisory and venture development arm.",
+    "DBGI, Dominica Business Growth & Innovation, covers business and investment in Dominica: news, analysis, data and a guide for investors.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
-    <div className="prose-page">
-      <div className="listing-eyebrow">About</div>
-      <h1 className="listing-title serif-text" style={{ marginBottom: 24 }}>
-        Business news for the nature isle
-      </h1>
+    <main>
+      <header className="page-head">
+        <h1>Business and investment, from Dominica</h1>
+        <p className="page-text">
+          DBGI stands for Dominica Business Growth &amp; Innovation. We report on what is changing in
+          the island&apos;s economy, what it means commercially, and where the money is going.
+        </p>
+      </header>
 
-      <p>
-        DBGI, Dominica Business Growth &amp; Innovation, is a business publication and
-        intelligence platform focused on Dominica. It exists to improve understanding of the
-        island&apos;s business landscape, for local operators, diaspora professionals and
-        prospective international partners.
-      </p>
+      <div className="page-body">
+        <div className="prose">
+          <h2>Who it is for</h2>
+          <p>
+            People running businesses in Dominica, Dominicans overseas, and anyone abroad deciding
+            whether to invest, buy or build here. Regional and international news enters the coverage
+            when it affects business on the island.
+          </p>
 
-      <p>
-        The focus is Dominica. Regional and international developments enter the coverage when
-        they affect business on the island.
-      </p>
+          <h2>What you will find</h2>
+          <p>
+            The <Link href="/journal">Journal</Link> carries news, analysis, briefings and opinion.{" "}
+            <Link href="/sectors">Sectors</Link> gathers it by industry.{" "}
+            <Link href="/projects">Projects</Link> tracks what is being built.{" "}
+            <Link href="/data">Data</Link> puts the economy in charts that you can download.{" "}
+            <Link href="/investing">Investing</Link> answers the practical questions, from setting up
+            a company to buying land.
+          </p>
 
-      <h2>What we publish</h2>
-      <p>
-        The <Link href="/journal">Journal</Link> carries news reports that establish what changed,
-        analysis that explains the business implications, profiles of companies and founders, and
-        sector briefings. Opinion is labelled and attributed to its author.{" "}
-        <Link href="/sectors">Sectors</Link> gathers the reporting by industry, with the questions
-        pursued in each. <Link href="/opportunities">Opportunities</Link> is reserved for
-        researched propositions that meet a stated evidence standard.
-      </p>
-
-      <h2>Fieldwork Dominica</h2>
-      <p>
-        <Link href="/fieldwork">Fieldwork Dominica</Link> is DBGI&apos;s advisory and venture development arm. It
-        takes on commissioned research, advisory and concept development, and develops original
-        concepts of its own.
-      </p>
-
-      <h2>How the two are kept apart</h2>
-      <p>
-        Fieldwork&apos;s interests are disclosed in any coverage they touch. Sponsored work and
-        opinion are labelled. Client information stays confidential and separate from the
-        newsroom. A positive story still explains the constraints that affect its conclusion, and
-        paying for Fieldwork work does not buy favourable coverage.
-      </p>
-    </div>
+          <h2>How we work</h2>
+          <p>
+            Articles list their sources, so you can check them. Figures carry a date. When a claim
+            comes from one side, we say whose it is. When we have not been able to confirm something,
+            we say that too, and a positive story still explains what limits it.
+          </p>
+          <p>
+            Opinion and sponsored work are labelled. Payment does not buy favourable coverage, and any
+            interest DBGI has in a subject is disclosed in the article.
+          </p>
+        </div>
+      </div>
+    </main>
   );
 }

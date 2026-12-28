@@ -9,8 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...NAV.map((item) => item.href),
     ...FORMATS.map((f) => `/journal/format/${f.slug}`),
     ...SECTORS.map((s) => `/sectors/${s.slug}`),
-    "/projects",
-    "/fieldwork/concepts/morne",
     "/about",
   ];
 

@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { getAllArticles } from "@/lib/articles";
+import { getReportedArticles } from "@/lib/articles";
 import { JournalListing } from "@/components/JournalListing";
 
 export const metadata: Metadata = {
   title: "Journal",
-  description:
-    "News, analysis, company stories, founder interviews and clearly labelled opinion on business in Dominica.",
+  description: "News, analysis, briefings, profiles and opinion on business and investment in Dominica.",
   alternates: { canonical: "/journal" },
 };
 
 export default function JournalPage() {
-  return <JournalListing title="All stories" articles={getAllArticles()} />;
+  return (
+    <JournalListing
+      title="Journal"
+      intro="News, analysis and briefings on business and investment in Dominica."
+      articles={getReportedArticles()}
+    />
+  );
 }

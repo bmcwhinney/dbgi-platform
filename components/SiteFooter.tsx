@@ -16,19 +16,19 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: SECTORS.map((s) => ({ label: s.label, href: `/sectors/${s.slug}` })),
   },
   {
-    title: "Fieldwork",
+    title: "For investors",
     links: [
-      { label: "Fieldwork Dominica", href: "/fieldwork" },
-      { label: "Start a conversation", href: "/fieldwork#enquire" },
+      { label: "Investing guide", href: "/investing" },
+      { label: "Projects", href: "/projects" },
+      { label: "Data", href: "/data" },
     ],
   },
   {
     title: "DBGI",
     links: [
       { label: "About", href: "/about" },
-      { label: "Opportunities", href: "/opportunities" },
-      { label: "Project tracker", href: "/projects" },
       { label: "Search", href: "/search" },
+      { label: "Saved stories", href: "/saved" },
       { label: "RSS", href: "/feed.xml" },
     ],
   },
@@ -47,7 +47,7 @@ export function SiteFooter() {
       <div className="site-footer-columns">
         {COLUMNS.map((column) => (
           <nav key={column.title} aria-label={`${column.title} links`}>
-            <h2 className="site-footer-title">{column.title}</h2>
+            <h2>{column.title}</h2>
             <ul>
               {column.links.map((link) => (
                 <li key={link.label}>
@@ -59,8 +59,8 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="site-footer-base">
-        <p className="site-footer-copyright">© DBGI 2026</p>
-        <ul className="site-footer-small">
+        <p>© DBGI {new Date().getFullYear()}</p>
+        <ul>
           {SMALL_PRINT.map((link) => (
             <li key={link.label}>
               <FooterItem link={link} />

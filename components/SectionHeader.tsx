@@ -1,20 +1,18 @@
 import Link from "next/link";
 
-export function SectionHeader({
-  title,
-  href,
-  more = "See all",
-}: {
-  title: string;
-  href: string;
-  more?: string;
-}) {
+/** The ridge line, a title and one way onwards. */
+export function SectionHeader({ title, href, more }: { title: string; href?: string; more?: string }) {
   return (
-    <div className="section-header">
-      <h2 className="section-title">{title}</h2>
-      <Link href={href} className="section-more">
-        {more}
-      </Link>
-    </div>
+    <>
+      <div className="ridge" aria-hidden="true" />
+      <div className="section-head">
+        <h2 className="section-title">{title}</h2>
+        {href && more && (
+          <Link href={href} className="text-link">
+            {more}
+          </Link>
+        )}
+      </div>
+    </>
   );
 }

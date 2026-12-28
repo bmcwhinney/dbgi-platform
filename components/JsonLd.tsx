@@ -10,7 +10,7 @@ export function OrganizationJsonLd() {
     url: SITE_URL,
     logo: `${SITE_URL}/images/dbgi-favicon.png`,
     description:
-      "Business news, analysis and sector coverage from Dominica.",
+      "Business and investment news, data and analysis from Dominica.",
   };
 
   return (

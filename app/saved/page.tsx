@@ -11,15 +11,14 @@ export const metadata: Metadata = {
 
 export default function SavedPage() {
   return (
-    <>
-      <div className="listing-header">
-        <div className="listing-eyebrow">Reading list</div>
-        <h1 className="listing-title serif-text">Saved stories</h1>
-        <p className="listing-standfirst">
-          Kept on this device, with no account needed.
-        </p>
+    <main>
+      <header className="page-head">
+        <h1>Saved stories</h1>
+        <p className="page-text">Your reading list, kept on this device. No account needed.</p>
+      </header>
+      <div className="page-body">
+        <SavedList stories={getAllArticles().map(toStoryCard)} />
       </div>
-      <SavedList stories={getAllArticles().map(toStoryCard)} />
-    </>
+    </main>
   );
 }

@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { SECTORS, articleEyebrow } from "@/types/content";
+import { articleEyebrow } from "@/types/content";
 import type { SearchableStory } from "@/lib/articles";
-import { ListingCard } from "./ArticleCards";
+import { Card } from "./ArticleCards";
 import { SearchIcon } from "./icons";
 
 export function SearchClient({ stories }: { stories: SearchableStory[] }) {
@@ -33,7 +32,7 @@ export function SearchClient({ stories }: { stories: SearchableStory[] }) {
           else if (body.includes(word)) score += 1;
           else return { story, score: 0 };
         }
-        return { story, score: story.placeholder ? score - 0.5 : score };
+        return { story, score };
       })
       .filter((r) => r.score > 0)
       .sort((a, b) => b.score - a.score)
@@ -41,51 +40,42 @@ export function SearchClient({ stories }: { stories: SearchableStory[] }) {
   }, [stories, query]);
 
   const searching = query.trim().length > 0;
-  const shown = searching ? results : stories.filter((s) => !s.placeholder).slice(0, 6);
+  const shown = searching ? results : stories.slice(0, 6);
 
   return (
     <>
-      <div className="search-header">
-        <div className="listing-eyebrow">Search</div>
-        <h1 className="listing-title serif-text">Find a story</h1>
-        <div className="search-input-wrap">
+      <header className="page-head">
+        <h1>Search</h1>
+        <div className="search-box">
           <SearchIcon />
           <input
             type="search"
-            className="search-input"
-            placeholder="Search the Journal"
-            aria-label="Search the Journal"
+            placeholder="Airport, tax, sea moss"
+            aria-label="Search DBGI"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
           />
         </div>
-        {!searching && (
-          <nav className="pill-row" aria-label="Sectors">
-            {SECTORS.map((sector) => (
-              <Link key={sector.slug} href={`/sectors/${sector.slug}`} className="sector-pill">
-                {sector.label}
-              </Link>
-            ))}
-          </nav>
-        )}
-      </div>
+      </header>
 
       <p className="search-count" role="status">
         {searching
-          ? `${results.length} ${results.length === 1 ? "result" : "results"} for “${query}”`
+          ? `${results.length} ${results.length === 1 ? "story" : "stories"} for “${query}”`
           : "Latest stories"}
       </p>
 
-      {shown.length > 0 ? (
-        <div className="listing-grid">
-          {shown.map((story) => (
-            <ListingCard key={story.slug} article={story} />
-          ))}
-        </div>
-      ) : (
-        <p className="listing-empty">No stories match &ldquo;{query}&rdquo; yet.</p>
-      )}
+      <div className="page-body">
+        {shown.length > 0 ? (
+          <div className="grid">
+            {shown.map((story) => (
+              <Card key={story.slug} article={story} />
+            ))}
+          </div>
+        ) : (
+          <p className="empty">Nothing matches &ldquo;{query}&rdquo;. Try a shorter word.</p>
+        )}
+      </div>
     </>
   );
 }

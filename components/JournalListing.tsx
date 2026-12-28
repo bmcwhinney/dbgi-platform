@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { FORMATS, type FormatSlug, type StoryCard } from "@/types/content";
-import { FeatureCard, ListingCard } from "./ArticleCards";
-import { SectorStrip } from "./SectorStrip";
+import { Card, FeatureCard } from "./ArticleCards";
 
 export function JournalListing({
   title,
+  intro,
   articles,
   active,
 }: {
   title: string;
+  intro?: string;
   articles: StoryCard[];
   active?: FormatSlug;
 }) {
@@ -16,41 +17,46 @@ export function JournalListing({
 
   return (
     <>
-      <div className="listing-header">
-        <div className="listing-eyebrow">Journal</div>
-        <h1 className="listing-title serif-text">{title}</h1>
-        <nav className="pill-row" aria-label="Journal formats">
-          <Link href="/journal" className={active ? "sector-pill" : "sector-pill active"}>
+      <header className="page-head">
+        {active && (
+          <span className="eyebrow">
+            <Link href="/journal">Journal</Link>
+          </span>
+        )}
+        <h1>{title}</h1>
+        {intro && <p className="page-text">{intro}</p>}
+        <nav className="tabs" aria-label="Journal formats">
+          <Link href="/journal" className={active ? undefined : "active"}>
             All
           </Link>
           {FORMATS.map((format) => (
             <Link
               key={format.slug}
               href={`/journal/format/${format.slug}`}
-              className={format.slug === active ? "sector-pill active" : "sector-pill"}
+              className={format.slug === active ? "active" : undefined}
             >
               {format.series}
             </Link>
           ))}
         </nav>
+      </header>
+
+      <div className="page-body">
+        {first ? (
+          <>
+            <FeatureCard article={first} />
+            {rest.length > 0 && (
+              <div className="grid">
+                {rest.map((article) => (
+                  <Card key={article.slug} article={article} />
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <p className="empty">Nothing published in this series yet.</p>
+        )}
       </div>
-
-      {first ? (
-        <>
-          <FeatureCard article={first} />
-          {rest.length > 0 && (
-            <div className="listing-grid">
-              {rest.map((article) => (
-                <ListingCard key={article.slug} article={article} />
-              ))}
-            </div>
-          )}
-        </>
-      ) : (
-        <p className="listing-empty">Nothing published in this series yet.</p>
-      )}
-
-      <SectorStrip />
     </>
   );
 }

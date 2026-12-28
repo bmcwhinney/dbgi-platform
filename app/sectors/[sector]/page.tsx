@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { SECTORS } from "@/types/content";
 import { getArticlesBySector, getSectorFigures } from "@/lib/articles";
 import { getProjectsBySector } from "@/lib/projects";
-import { FeatureCard, ListingCard } from "@/components/ArticleCards";
+import { Card, FeatureCard } from "@/components/ArticleCards";
 import { FigureStrip } from "@/components/FigureStrip";
-import { ProjectRow } from "@/components/ProjectRow";
+import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeader } from "@/components/SectionHeader";
-import { SectorStrip } from "@/components/SectorStrip";
+import { SectorNav } from "@/components/SectorNav";
 
 export function generateStaticParams() {
   return SECTORS.map((s) => ({ sector: s.slug }));
@@ -40,46 +40,51 @@ export default async function SectorPage({ params }: { params: Promise<{ sector:
   const projects = getProjectsBySector(sector.slug);
 
   return (
-    <>
-      <div className="listing-header">
-        <div className="listing-eyebrow">Sector</div>
-        <h1 className="listing-title serif-text">{sector.label}</h1>
-        <p className="listing-standfirst">{sector.scope}</p>
+    <main>
+      <SectorNav active={sector.slug} />
+
+      <header className="page-head">
+        <h1>{sector.label}</h1>
+        <p className="page-text">{sector.scope}</p>
+      </header>
+
+      <div className="page-body">
+        {first ? (
+          <FeatureCard article={first} />
+        ) : (
+          <p className="empty">No reporting published in this sector yet.</p>
+        )}
+        {figures.length > 1 && <FigureStrip figures={figures} />}
       </div>
 
-      {figures.length > 1 && (
-        <div className="sector-figures">
-          <FigureStrip figures={figures} />
-        </div>
-      )}
-
-      {first ? (
-        <FeatureCard article={first} />
-      ) : (
-        <p className="listing-empty">No reporting published in this sector yet.</p>
-      )}
-
-      <section className="spec-section">
-        <div className="spec-label">The questions we pursue</div>
-        <p className="spec-lede serif-text">{sector.questions}</p>
-      </section>
-
       {rest.length > 0 && (
-        <div className="listing-grid">
-          {rest.map((article) => (
-            <ListingCard key={article.slug} article={article} />
-          ))}
-        </div>
+        <section className="section">
+          <SectionHeader title="More stories" />
+          <div className="grid">
+            {rest.map((article) => (
+              <Card key={article.slug} article={article} />
+            ))}
+          </div>
+        </section>
       )}
 
       {projects.length > 0 && (
-        <>
-          <SectionHeader title="What's being built" href="/projects" more="Project tracker" />
-          <ProjectRow projects={projects} />
-        </>
+        <section className="section">
+          <SectionHeader title="What's being built" href="/projects" more="All projects" />
+          <div className="grid">
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
       )}
 
-      <SectorStrip active={sector.slug} />
-    </>
+      <section className="section">
+        <SectionHeader title="The questions we pursue" />
+        <p className="page-text" style={{ marginTop: 0 }}>
+          {sector.questions}
+        </p>
+      </section>
+    </main>
   );
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { StoryCard } from "@/types/content";
 import { useSaved } from "@/lib/saved";
-import { ListingCard } from "./ArticleCards";
+import { Card } from "./ArticleCards";
 
 export function SavedList({ stories }: { stories: StoryCard[] }) {
   const saved = useSaved();
@@ -13,17 +13,17 @@ export function SavedList({ stories }: { stories: StoryCard[] }) {
 
   if (list.length === 0) {
     return (
-      <p className="listing-empty">
-        Nothing saved yet. Use Save at the top of any story to keep it here.{" "}
+      <p className="empty">
+        Nothing saved yet. Press Save at the top of any story to keep it here.{" "}
         <Link href="/journal">Browse the Journal</Link>
       </p>
     );
   }
 
   return (
-    <div className="listing-grid">
+    <div className="grid">
       {list.map((story) => (
-        <ListingCard key={story.slug} article={story} />
+        <Card key={story.slug} article={story} />
       ))}
     </div>
   );

@@ -17,7 +17,7 @@ const newsreader = Newsreader({
 
 const publicSans = Public_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-public-sans",
   display: "swap",
 });
@@ -60,12 +60,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <div className="dbgi-wrap">
-          <SiteHeader />
-          <div id="main-content">{children}</div>
-          <NewsletterBlock />
-          <SiteFooter />
-        </div>
+        <SiteHeader />
+        <div id="main-content">{children}</div>
+        <NewsletterBlock />
+        <SiteFooter />
         <OrganizationJsonLd />
       </body>
     </html>

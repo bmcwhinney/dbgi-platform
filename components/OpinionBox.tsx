@@ -8,15 +8,17 @@ export function OpinionBox({ viewpoint }: { viewpoint: Viewpoint }) {
     (viewpoint.relatedSlug ? `/journal/${viewpoint.relatedSlug}` : "/journal/format/opinion");
 
   return (
-    <Link href={href} className="opinion-box">
-      <div className="opinion-label">Viewpoint</div>
-      <div className="opinion-avatar">
-        {/* Requested well above its 64px display size so it stays sharp on dense screens and when zoomed */}
-        <Image src={viewpoint.image} alt={viewpoint.name} width={320} height={320} />
+    <Link href={href} className="viewpoint">
+      <div className="viewpoint-portrait">
+        {/* Requested well above its display size so it stays sharp on dense screens and when zoomed */}
+        <Image src={viewpoint.image} alt="" width={320} height={320} />
       </div>
-      <div className="opinion-name">{viewpoint.name}</div>
-      <div className="opinion-role">{viewpoint.role}</div>
-      <div className="opinion-text">&ldquo;{viewpoint.quote}&rdquo;</div>
+      <div>
+        <span className="eyebrow">Viewpoint</span>
+        <div className="viewpoint-name">{viewpoint.name}</div>
+        <div className="meta">{viewpoint.role}</div>
+      </div>
+      <p className="viewpoint-quote">&ldquo;{viewpoint.quote}&rdquo;</p>
     </Link>
   );
 }

@@ -1,17 +1,21 @@
+import Link from "next/link";
 import { getArticle, getHomepageLayout } from "@/lib/articles";
+import { GUIDE } from "@/lib/investing";
 import { PROJECTS } from "@/lib/projects";
-import { LeadCard, MidCard, SideItem, BottomCard } from "@/components/ArticleCards";
+import { START } from "@/lib/start";
+import { DATES_AHEAD } from "@/lib/timelines";
+import { getLatestViewpoint } from "@/lib/viewpoints";
+import { Card, LeadCard, SideItem } from "@/components/ArticleCards";
 import { Chart } from "@/components/Chart";
-import { FieldworkFeature } from "@/components/FieldworkFeature";
+import { WebsiteJsonLd } from "@/components/JsonLd";
 import { KeyFigures } from "@/components/KeyFigures";
 import { OpinionBox } from "@/components/OpinionBox";
-import { ProjectRow } from "@/components/ProjectRow";
-import { getLatestViewpoint } from "@/lib/viewpoints";
-import { SectorStrip } from "@/components/SectorStrip";
+import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeader } from "@/components/SectionHeader";
-import { WebsiteJsonLd } from "@/components/JsonLd";
+import { SectorNav } from "@/components/SectorNav";
+import { TimelineList } from "@/components/Timeline";
 
-// The briefing whose figures appear in the sidebar.
+// The briefing whose figures appear in the dark column.
 const NUMBERS_SLUG = "dominica-in-numbers";
 
 export default function HomePage() {
@@ -20,20 +24,19 @@ export default function HomePage() {
   const numbers = getArticle(NUMBERS_SLUG);
 
   return (
-    <>
+    <main>
       <WebsiteJsonLd />
 
-      <main className="main-grid">
+      <div className="front">
         {lead && <LeadCard article={lead} />}
 
-        <article className="mid-col">
-          {mid && <MidCard article={mid} />}
-          {mid && viewpoint && <div className="mid-divider" aria-hidden="true" />}
+        <div className="front-second">
+          {mid && <Card article={mid} priority fullText />}
           {viewpoint && <OpinionBox viewpoint={viewpoint} />}
-        </article>
+        </div>
 
-        <aside className="side-col">
-          <h3 className="side-label">Also in the Journal</h3>
+        <aside className="front-side">
+          <h2 className="side-label">Also in the Journal</h2>
           {side.map((article) => (
             <SideItem key={article.slug} article={article} />
           ))}
@@ -41,36 +44,80 @@ export default function HomePage() {
             <KeyFigures
               title="Dominica in numbers"
               figures={numbers.figures}
-              href={`/journal/${NUMBERS_SLUG}`}
-              linkLabel="Sources and more figures"
+              href="/data"
+              linkLabel="See the charts"
             />
           )}
         </aside>
-      </main>
-
-      <SectorStrip />
-
-      {bottom.length > 0 && (
-        <>
-          <SectionHeader title="Latest from the Journal" href="/journal" />
-          <div className={`bottom-grid bottom-grid-${bottom.length}`}>
-            {bottom.map((article) => (
-              <BottomCard key={article.slug} article={article} />
-            ))}
-          </div>
-        </>
-      )}
-
-      <SectionHeader title="In charts" href={`/journal/${NUMBERS_SLUG}`} more="All the figures" />
-      <div className="chart-grid">
-        <Chart id="visitor-arrivals" link />
-        <Chart id="electricity-mix" link />
       </div>
 
-      <SectionHeader title="What's being built" href="/projects" more="Project tracker" />
-      <ProjectRow projects={PROJECTS} />
+      <SectorNav />
 
-      <FieldworkFeature />
-    </>
+      <section className="section">
+        <SectionHeader title="Where to start" />
+        <div className="grid">
+          {START.map((route) => (
+            <div key={route.reader} className="start">
+              <h3>{route.reader}</h3>
+              <ul className="start-list">
+                {route.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {bottom.length > 0 && (
+        <section className="section">
+          <SectionHeader title="From the Journal" href="/journal" more="All stories" />
+          <div className="grid">
+            {bottom.map((article) => (
+              <Card key={article.slug} article={article} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="section">
+        <SectionHeader title="What's being built" href="/projects" more="All projects" />
+        <div className="grid grid-4">
+          {PROJECTS.slice(0, 4).map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <SectionHeader title="The economy in charts" href="/data" more="All the data" />
+        <div className="grid grid-2">
+          <Chart id="capital-budget" link />
+          <div className="stack">
+            <Chart id="growth" link />
+            <Chart id="electricity-mix" link />
+          </div>
+        </div>
+      </section>
+
+      <div className="split">
+        <section>
+          <SectionHeader title="Investing in Dominica" href="/investing" more="Open the guide" />
+          <div className="index-list">
+            {GUIDE.map((entry) => (
+              <Link key={entry.slug} href={`/investing#${entry.slug}`}>
+                {entry.question}
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section>
+          <SectionHeader title="Dates ahead" />
+          <TimelineList entries={DATES_AHEAD} />
+        </section>
+      </div>
+    </main>
   );
 }

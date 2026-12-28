@@ -9,15 +9,14 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <div className="listing-header" style={{ textAlign: "center", padding: "96px 32px" }}>
-      <div className="listing-eyebrow">Error</div>
-      <h1 className="listing-title serif-text">Something didn&apos;t load correctly</h1>
-      <p style={{ marginTop: 16, color: "var(--ink-muted)" }}>
-        <button onClick={reset} className="subscribe-btn" style={{ marginRight: 16 }}>
-          Try again
-        </button>
-        <Link href="/">Back to the front page</Link>
+    <main className="page-head">
+      <h1>This page didn&apos;t load</h1>
+      <p className="page-text">
+        Try again, or go back to <Link href="/">the front page</Link>.
       </p>
-    </div>
+      <button onClick={reset} className="button" style={{ marginTop: 24 }}>
+        Try again
+      </button>
+    </main>
   );
 }

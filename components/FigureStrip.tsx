@@ -1,11 +1,13 @@
+import type { CSSProperties } from "react";
 import type { Figure } from "@/types/content";
 
 export function FigureStrip({ figures }: { figures: Figure[] }) {
+  const shown = figures.slice(0, 4);
   return (
-    <dl className={`figure-strip figure-strip-${Math.min(figures.length, 4)}`}>
-      {figures.slice(0, 4).map((figure) => (
+    <dl className="figure-strip" style={{ "--n": shown.length } as CSSProperties}>
+      {shown.map((figure) => (
         <div key={figure.label}>
-          <dd className="figure-value serif-text">{figure.value}</dd>
+          <dd className="figure-value">{figure.value}</dd>
           <dt className="figure-label">{figure.label}</dt>
         </div>
       ))}

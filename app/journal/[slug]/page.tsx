@@ -12,9 +12,7 @@ import { SaveButton } from "@/components/SaveButton";
 import { SectionHeader } from "@/components/SectionHeader";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { mdxComponents } from "@/lib/mdx-components";
-import { ClockIcon } from "@/components/icons";
-import { SectorStrip } from "@/components/SectorStrip";
-import { ListingCard } from "@/components/ArticleCards";
+import { Card } from "@/components/ArticleCards";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { ShareBar } from "@/components/ShareBar";
 import { articleHref, absoluteArticleUrl } from "@/lib/urls";
@@ -67,142 +65,135 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const hero = article.placeholder ? undefined : article.heroImage;
 
   return (
-    <article>
-      {!article.placeholder && <ArticleJsonLd article={article} />}
-      <ReadingProgress targetId="story-body" />
-      <div className="article-hero">
-        <span className="eyebrow">
-          {formatLabel(article.format)}
-          {article.sector && (
-            <>
-              {" "}
-              &middot; <Link href={`/sectors/${article.sector}`}>{sectorLabel(article.sector)}</Link>
-            </>
-          )}
-        </span>
-        <h1 className="lead-headline">{article.title}</h1>
-        <p className="lead-standfirst">{article.standfirst}</p>
+    <main>
+      <article>
+        {!article.placeholder && <ArticleJsonLd article={article} />}
+        <ReadingProgress targetId="story-body" />
 
-        <div className="article-byline">
-          {article.authorImage && (
-            <div className="article-byline-avatar">
-              <Image src={article.authorImage} alt={article.author} width={40} height={40} />
+        <header className="article-head">
+          <span className="eyebrow">
+            {article.sector && (
+              <>
+                <Link href={`/sectors/${article.sector}`}>{sectorLabel(article.sector)}</Link>
+                {" "}&middot;{" "}
+              </>
+            )}
+            {formatLabel(article.format)}
+          </span>
+          <h1>{article.title}</h1>
+          <p className="article-standfirst">{article.standfirst}</p>
+
+          <div className="article-bar">
+            <div>
+              <div className="article-author">{article.author}</div>
+              <div className="meta">
+                {article.authorRole ? `${article.authorRole} · ` : ""}
+                {formatDate(article.date)}
+                {article.updated ? ` · Updated ${formatDate(article.updated)}` : ""}
+                {` · ${article.readTime} read`}
+              </div>
             </div>
-          )}
-          <div>
-            <div className="article-byline-name">{article.author}</div>
-            <div className="article-byline-meta">
-              {article.authorRole ? `${article.authorRole} · ` : ""}
-              {formatDate(article.date)}
-              {article.updated ? ` · Updated ${formatDate(article.updated)}` : ""}
+            <div className="article-tools">
+              <ShareBar url={absoluteArticleUrl(article)} title={article.title} />
+              <SaveButton slug={article.slug} />
             </div>
           </div>
-          <div className="read-meta" style={{ marginLeft: "auto" }}>
-            <ClockIcon />
-            <span>{article.readTime} read</span>
-          </div>
-        </div>
 
-        <div className="article-actions">
-          <ShareBar url={absoluteArticleUrl(article)} title={article.title} />
-          <SaveButton slug={article.slug} />
-        </div>
-
-        {article.video ? (
-          <div className="article-media">
-            <VideoEmbed
-              playbackId={article.video.playbackId}
-              title={article.video.title ?? article.title}
-              poster={hero}
-            />
-          </div>
-        ) : (
-          hero && (
+          {article.video ? (
             <div className="article-media">
-              <Image
-                src={hero}
-                alt={article.heroImageAlt ?? ""}
-                width={1400}
-                height={900}
-                priority
+              <VideoEmbed
+                playbackId={article.video.playbackId}
+                title={article.video.title ?? article.title}
+                poster={hero}
               />
             </div>
-          )
-        )}
-        {article.imageCredit && <p className="article-credit">{article.imageCredit}</p>}
+          ) : (
+            hero && (
+              <div className="article-media">
+                <Image
+                  src={hero}
+                  alt={article.heroImageAlt ?? ""}
+                  width={1600}
+                  height={1000}
+                  sizes="(max-width: 860px) 100vw, 860px"
+                  priority
+                />
+              </div>
+            )
+          )}
+          {article.imageCredit && <p className="article-credit">{article.imageCredit}</p>}
 
-        {article.figures && article.figures.length > 1 && <FigureStrip figures={article.figures} />}
-      </div>
+          {article.figures && article.figures.length > 1 && <FigureStrip figures={article.figures} />}
+        </header>
 
-      <div className="article-body" id="story-body">
-        {article.keyPoints && (
-          <aside className="in-brief" aria-label="In brief">
-            <div className="article-note-label">In brief</div>
-            <ul>
-              {article.keyPoints.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </aside>
-        )}
+        <div className="article-body" id="story-body">
+          {article.keyPoints && (
+            <aside className="in-brief" aria-label="In brief">
+              <div className="box-label">In brief</div>
+              <ul>
+                {article.keyPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </aside>
+          )}
 
-        <MDXRemote source={article.content} components={mdxComponents} />
+          <MDXRemote source={article.content} components={mdxComponents} />
 
-        {article.watching && (
-          <aside className="article-note" aria-label="What we are watching">
-            <div className="article-note-label">What we are watching</div>
-            <ul>
-              {article.watching.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            {project && (
-              <Link href={`/projects#${project.slug}`} className="fw-link">
-                Follow it on the project tracker
-              </Link>
-            )}
-          </aside>
-        )}
+          {article.watching && (
+            <aside className="article-note" aria-label="What we are watching">
+              <div className="box-label">What we are watching</div>
+              <ul>
+                {article.watching.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {project && (
+                <Link href={`/projects#${project.slug}`} className="text-link">
+                  Follow it on the project tracker
+                </Link>
+              )}
+            </aside>
+          )}
 
-        {article.sources && article.sources.length > 0 && (
-          <aside className="article-note" aria-label="Sources">
-            <div className="article-note-label">Sources</div>
-            <ul>
-              {article.sources.map((source) => (
-                <li key={source.url}>
-                  <a href={source.url} rel="noopener noreferrer" target="_blank">
-                    {source.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )}
+          {article.sources && article.sources.length > 0 && (
+            <aside className="article-note" aria-label="Sources">
+              <div className="box-label">Sources</div>
+              <ul>
+                {article.sources.map((source) => (
+                  <li key={source.url}>
+                    <a href={source.url} rel="noopener noreferrer" target="_blank">
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
 
-        {article.disclosure && (
-          <aside className="article-note" aria-label="Disclosure">
-            <div className="article-note-label">Disclosure</div>
-            <p>{article.disclosure}</p>
-          </aside>
-        )}
-      </div>
+          {article.disclosure && (
+            <aside className="article-note" aria-label="Disclosure">
+              <div className="box-label">Disclosure</div>
+              <p>{article.disclosure}</p>
+            </aside>
+          )}
+        </div>
+      </article>
 
       {related.length > 0 && (
-        <section aria-label="Read next">
+        <section className="section" style={{ marginTop: 0 }}>
           <SectionHeader
             title="Read next"
             href={article.sector ? `/sectors/${article.sector}` : "/journal"}
-            more={article.sector ? `More on ${sectorLabel(article.sector).toLowerCase()}` : "See all"}
+            more={article.sector ? `More on ${sectorLabel(article.sector).toLowerCase()}` : "All stories"}
           />
-          <div className="listing-grid">
+          <div className="grid">
             {related.map((r) => (
-              <ListingCard key={r.slug} article={r} />
+              <Card key={r.slug} article={r} />
             ))}
           </div>
         </section>
       )}
-
-      <SectorStrip active={article.sector} />
-    </article>
+    </main>
   );
 }

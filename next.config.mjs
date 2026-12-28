@@ -1,4 +1,4 @@
-// Links shared before the Journal / Sectors / Opportunities / Fieldwork restructure.
+// Links shared before the current site structure.
 const LEGACY_SECTIONS = "news|founders|island-life|ideation-hub";
 const LEGACY_OPPORTUNITY_STORIES = ["businesses-registered-167", "founder-grant-fund", "resilience-bonds"];
 const LEGACY_SECTORS = {
@@ -40,7 +40,11 @@ const nextConfig = {
         destination: "/sectors/food-and-agriculture",
         permanent: true,
       },
-      { source: "/fieldwork/concepts", destination: "/fieldwork", permanent: true },
+      // Opportunities became the investing guide.
+      { source: "/opportunities", destination: "/investing", permanent: true },
+      // Fieldwork is parked until it launches, so these stay temporary.
+      { source: "/fieldwork", destination: "/", permanent: false },
+      { source: "/fieldwork/:path*", destination: "/", permanent: false },
     ];
   },
 };

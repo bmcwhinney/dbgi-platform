@@ -6,7 +6,7 @@ export const SITE_URL = "https://dbgi-platform.vercel.app";
 
 export const SITE_NAME = "DBGI";
 export const SITE_DESCRIPTION =
-  "Dominica Business Growth & Innovation. Weekly business news from the nature isle.";
+  "Business and investment news, data and analysis from Dominica.";
 
 export function articleHref(article: Pick<Article, "slug">): string {
   return `/journal/${article.slug}`;

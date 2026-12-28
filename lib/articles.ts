@@ -44,30 +44,30 @@ export function getAllArticles(): Article[] {
   return loadArticles();
 }
 
-/** Everything the site recommends, syndicates and offers to search engines. */
+/** Everything the site lists. Placeholder copy opens only at its own address. */
 export function getReportedArticles(): Article[] {
   return loadArticles().filter((a) => !a.placeholder);
 }
 
 export function getArticlesByFormat(format: FormatSlug): Article[] {
-  return loadArticles().filter((a) => a.format === format);
+  return getReportedArticles().filter((a) => a.format === format);
 }
 
-/** Reported stories first, placeholders last. */
 export function getArticlesBySector(sector: SectorSlug): Article[] {
-  return loadArticles()
-    .filter((a) => a.sector === sector)
-    .sort((a, b) => Number(Boolean(a.placeholder)) - Number(Boolean(b.placeholder)));
+  return getReportedArticles().filter((a) => a.sector === sector);
 }
 
 export function getArticle(slug: string): Article | undefined {
   return loadArticles().find((a) => a.slug === slug);
 }
 
-/** Headline figures for a sector, one from each of its stories in turn. */
+/**
+ * Headline figures for a sector, one from each of its stories in turn. The lead story is
+ * skipped when its figures already show as its artwork.
+ */
 export function getSectorFigures(sector: SectorSlug, limit = 4): Figure[] {
-  const perStory = getReportedArticles()
-    .filter((a) => a.sector === sector && a.figures?.length)
+  const perStory = getArticlesBySector(sector)
+    .filter((a, index) => a.figures?.length && (index > 0 || a.heroImage))
     .map((a) => a.figures ?? []);
 
   const picked: Figure[] = [];
@@ -100,7 +100,7 @@ export function getHomepageLayout(): HomepageLayout {
   const mid = afterLead.find((a) => a.featured) ?? afterLead[0];
   const rest = afterLead.filter((a) => a.slug !== mid?.slug);
 
-  const bottom = rest.filter((a) => a.heroImage).slice(0, 4);
+  const bottom = rest.filter((a) => a.heroImage).slice(0, 3);
 
   return {
     lead,
@@ -143,7 +143,7 @@ export interface SearchableStory extends StoryCard {
 }
 
 export function getSearchIndex(): SearchableStory[] {
-  return loadArticles().map((a) => ({
+  return getReportedArticles().map((a) => ({
     ...toStoryCard(a),
     text: a.content
       .replace(/<[^>]+>/g, " ")

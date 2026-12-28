@@ -3,11 +3,11 @@ import Link from "next/link";
 import { formatDate, sectorLabel } from "@/types/content";
 import { PROJECTS, PROJECTS_CHECKED } from "@/lib/projects";
 import { Chart } from "@/components/Chart";
-import { StatusChip } from "@/components/ProjectRow";
-import { SectorStrip } from "@/components/SectorStrip";
+import { Contents } from "@/components/Contents";
+import { ProjectFigure, Status } from "@/components/ProjectCard";
 
 export const metadata: Metadata = {
-  title: "Project tracker",
+  title: "Projects",
   description:
     "The projects changing how business works in Dominica: status, latest published figures, expected completion and what comes next.",
   alternates: { canonical: "/projects" },
@@ -15,58 +15,62 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <>
-      <div className="listing-header">
-        <div className="listing-eyebrow">Project tracker</div>
-        <h1 className="listing-title serif-text">What&apos;s being built</h1>
-        <p className="listing-standfirst">
+    <main>
+      <header className="page-head">
+        <h1>What&apos;s being built</h1>
+        <p className="page-text">
           The projects changing how business works in Dominica, with the latest published figures
           and what comes next. Last checked {formatDate(PROJECTS_CHECKED)}.
         </p>
-      </div>
+      </header>
 
-      {PROJECTS.map((project) => (
-        <section key={project.slug} id={project.slug} className="tracker-entry">
-          <div className="tracker-lead">
-            <StatusChip status={project.status} />
-            <h2 className="tracker-name serif-text">{project.name}</h2>
-            <div className="tracker-place">
-              {project.place} &middot;{" "}
-              <Link href={`/sectors/${project.sector}`}>{sectorLabel(project.sector)}</Link>
-            </div>
-            <p className="spec-text">{project.summary}</p>
-            <div className="project-headline">
-              <span className="project-value serif-text">{project.headline.value}</span>
-              <span className="project-label">{project.headline.label}</span>
-            </div>
-            {project.chart && <Chart id={project.chart} />}
-          </div>
-          <div className="tracker-detail">
-            <dl className="tracker-facts">
-              {project.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))}
-              <div>
-                <dt>What comes next</dt>
-                <dd>{project.next}</dd>
+      <div className="with-contents">
+        <Contents items={PROJECTS.map((p) => ({ id: p.slug, label: p.name }))} />
+        <div>
+          {PROJECTS.map((project) => (
+            <section key={project.slug} id={project.slug} className="entry">
+              <div className="entry-status">
+                <Status status={project.status} />
+                <span className="meta">
+                  {project.place} &middot;{" "}
+                  <Link href={`/sectors/${project.sector}`}>{sectorLabel(project.sector)}</Link>
+                </span>
               </div>
-            </dl>
-            <div className="tracker-links">
-              <Link href={`/journal/${project.story}`} className="fw-link">
-                Read the story
-              </Link>
-              <a href={project.source.url} target="_blank" rel="noopener noreferrer">
-                Source: {project.source.label}
-              </a>
-            </div>
-          </div>
-        </section>
-      ))}
-
-      <SectorStrip />
-    </>
+              <h2>{project.name}</h2>
+              <p className="entry-text">{project.summary}</p>
+              <ProjectFigure project={project} />
+              {project.chart && <Chart id={project.chart} />}
+              <dl className="facts">
+                {project.facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+                <div>
+                  <dt>What comes next</dt>
+                  <dd>{project.next}</dd>
+                </div>
+              </dl>
+              <div className="entry-foot">
+                {project.story ? (
+                  <Link href={`/journal/${project.story}`} className="text-link">
+                    Read the story
+                  </Link>
+                ) : (
+                  <span />
+                )}
+                <p className="meta">
+                  Source:{" "}
+                  <a href={project.source.url} target="_blank" rel="noopener noreferrer">
+                    {project.source.label}
+                  </a>
+                </p>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </main>
   );
 }
