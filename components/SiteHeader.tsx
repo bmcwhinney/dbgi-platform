@@ -132,7 +132,7 @@ export function SiteHeader() {
             height={143}
             loading="eager"
           />
-          <div className="dispatch-caption">Weekly business news from the nature isle</div>
+          <div className="dispatch-caption">Business news from the nature isle</div>
         </aside>
       </section>
 

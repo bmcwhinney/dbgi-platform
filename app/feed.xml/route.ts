@@ -37,7 +37,7 @@ export async function GET() {
   <channel>
     <title>${SITE_NAME}</title>
     <link>${SITE_URL}</link>
-    <description>Dominica Business Growth &amp; Innovation. Weekly business news from the nature isle.</description>
+    <description>Dominica Business Growth &amp; Innovation. Business news from the nature isle.</description>
     <language>en</language>${items}
   </channel>
 </rss>`;

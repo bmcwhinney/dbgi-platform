@@ -12,17 +12,23 @@ import type {
 } from "@/types/content";
 
 const ARTICLES_DIR = path.join(process.cwd(), "content", "articles");
+// Set only on a local machine, to preview unpublished drafts kept outside this repository.
+const DRAFTS_DIR = process.env.DBGI_DRAFTS;
 
 let cache: Article[] | null = null;
 
 function loadArticles(): Article[] {
   if (cache) return cache;
 
-  const files = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".mdx"));
+  const files = [ARTICLES_DIR, DRAFTS_DIR].flatMap((dir) =>
+    dir
+      ? fs.readdirSync(dir).filter((f) => f.endsWith(".mdx")).map((f) => path.join(dir, f))
+      : [],
+  );
 
-  const articles = files.map((filename) => {
-    const slug = filename.replace(/\.mdx$/, "");
-    const raw = fs.readFileSync(path.join(ARTICLES_DIR, filename), "utf8");
+  const articles = files.map((file) => {
+    const slug = path.basename(file, ".mdx");
+    const raw = fs.readFileSync(file, "utf8");
     const { data, content } = matter(raw);
     const frontmatter = data as ArticleFrontmatter;
 

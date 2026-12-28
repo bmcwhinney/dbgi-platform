@@ -25,8 +25,8 @@ export function NewsletterBlock() {
           />
         </div>
         <div className="newsletter-copy">
-          <h2 id="newsletter-heading">Weekly business news from the nature isle</h2>
-          <p>One email a week on what is changing for business and investment in Dominica.</p>
+          <h2 id="newsletter-heading">Business news from the nature isle</h2>
+          <p>What is changing for business and investment in Dominica, by email.</p>
           <form onSubmit={handleSubmit}>
             <label className="visually-hidden" htmlFor="newsletter-email">
               Email address
