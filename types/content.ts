@@ -87,6 +87,8 @@ export interface ArticleFrontmatter {
   readTime?: string;
   heroImage?: string;
   heroImageAlt?: string;
+  /** Shows the main picture whole on this colour instead of trimming it. Use the colour of the picture's own background. */
+  heroBackground?: string;
   imageCredit?: string;
   sources?: ArticleSource[];
   disclosure?: string;

@@ -44,6 +44,7 @@ date: "2026-12-28"
 updated: "2027-01-05"     # optional
 heroImage: "/images/your-hero.jpg"   # optional; without it the first figure becomes the artwork
 heroImageAlt: "Describe the image"
+heroBackground: "#f2f2f2"            # optional; shows a square or tall picture whole on this colour
 imageCredit: "Photo: name"           # optional
 sources:
   - label: "Who said or published it, and when"

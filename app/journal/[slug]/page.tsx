@@ -108,13 +108,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
           ) : (
             hero && (
-              <div className="article-media">
+              <div className="article-media" style={{ background: article.heroBackground }}>
                 <Image
+                  className={article.heroBackground ? "is-whole" : undefined}
                   src={hero}
                   alt={article.heroImageAlt ?? ""}
                   width={1600}
                   height={1000}
-                  sizes="(max-width: 860px) 100vw, 860px"
+                  sizes="(max-width: 1064px) 100vw, 1000px"
                   priority
                 />
               </div>
