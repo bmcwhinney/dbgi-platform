@@ -1311,6 +1311,7 @@ a.card:hover .card-title,
   .newsletter-art, .newsletter-copy { flex: none; }
   .newsletter-art { width: 150px; }
   .newsletter form { flex-direction: column; }
+  .newsletter input { flex: none; } /* stacked, it would otherwise give up its height */
 }
 
 /* The narrowest phones and closed foldables */
