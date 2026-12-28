@@ -1106,23 +1106,9 @@ a.card:hover .card-title,
 .newsletter-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(36px, 5.5vw, 80px); }
 .newsletter-copy { min-width: 0; }
 
-/* The stamp: 20 perforations wide, 15 tall */
-.stamp { --p: 15px; position: relative; width: calc(20 * var(--p)); filter: drop-shadow(0 1px 2px rgb(6 18 11 / 0.2)); }
-.stamp-paper {
-  --hole: calc(0.31 * var(--p));
-  --half: calc(-0.5 * var(--p));
-  height: calc(15 * var(--p));
-  padding: var(--p) var(--p) 0;
-  background: #fffdf8;
-  mask:
-    linear-gradient(#000 0 0) center / calc(100% - 0.72 * var(--p)) calc(100% - 0.72 * var(--p)) no-repeat,
-    radial-gradient(circle var(--hole), #0000 96%, #000) var(--half) var(--half) / var(--p) var(--p);
-}
-.stamp img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-.stamp-caption { display: flex; justify-content: space-between; align-items: center; height: calc(2 * var(--p)); font-size: calc(1.3 * var(--p)); color: var(--green); }
-.stamp-caption span { font-size: calc(0.8 * var(--p)); font-weight: 600; color: var(--forest); }
-.postmark { position: absolute; top: calc(-2.3 * var(--p)); right: calc(-3 * var(--p)); width: calc(11.5 * var(--p)); overflow: visible; transform: rotate(-9deg); fill: none; stroke: var(--forest); stroke-width: 1.6; opacity: 0.72; }
-.postmark text { font-size: 9.5px; font-weight: 700; letter-spacing: 0.9px; text-anchor: middle; fill: var(--forest); stroke: none; }
+/* The stamp: 20 perforations wide, 15 tall. Its picture is larger, with room for the shadow and the postmark */
+.stamp { --p: 15px; position: relative; width: calc(20 * var(--p)); height: calc(15 * var(--p)); }
+.stamp img { position: absolute; top: calc(-2 * var(--p)); left: calc(-1 * var(--p)); width: calc(24 * var(--p)); max-width: none; height: auto; }
 
 .newsletter h2 { font-size: var(--t7); }
 .newsletter p { margin-top: 10px; color: var(--ink); text-wrap: balance; }
@@ -1189,7 +1175,6 @@ a.card:hover .card-title,
   .nav-strip { gap: 28px; }
   .site-footer-columns { grid-template-columns: repeat(4, auto); }
   .stamp { --p: 12px; }
-  .postmark { right: calc(-2 * var(--p)); }
 
   /* The contents list becomes a strip that stays under the header */
   html { scroll-padding-top: calc(var(--pinned) + 68px); }
