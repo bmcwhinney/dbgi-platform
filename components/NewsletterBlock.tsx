@@ -21,7 +21,7 @@ export function NewsletterBlock() {
             alt=""
             width={892}
             height={780}
-            sizes="(max-width: 720px) 150px, 280px"
+            sizes="(max-width: 720px) 170px, 30vw"
           />
         </div>
         <div className="newsletter-copy">

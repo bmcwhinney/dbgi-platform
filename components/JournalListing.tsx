@@ -16,7 +16,7 @@ export function JournalListing({
   const [first, ...rest] = articles;
 
   return (
-    <>
+    <main>
       <header className="page-head">
         {active && (
           <span className="eyebrow">
@@ -57,6 +57,6 @@ export function JournalListing({
           <p className="empty">Nothing published in this series yet.</p>
         )}
       </div>
-    </>
+    </main>
   );
 }

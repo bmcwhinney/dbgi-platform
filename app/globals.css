@@ -1098,11 +1098,13 @@ a.card:hover .card-title,
 /* ---------- Newsletter and footer ---------- */
 
 /* A box on the page gutters, above the footer on every page */
-.newsletter { margin: 80px var(--inset) 64px; padding: 40px 48px; border-radius: 4px; background: var(--blush); }
-.newsletter-row { display: flex; align-items: center; justify-content: center; gap: 64px; }
-.newsletter-art { flex: 0 1 280px; min-width: 0; }
-.newsletter-art img { width: 100%; height: auto; }
-.newsletter-copy { flex: 0 1 560px; min-width: 0; }
+.newsletter { margin: 104px var(--inset) 72px; padding: 0 clamp(28px, 5vw, 64px); border-radius: 4px; background: var(--blush); }
+.newsletter-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(28px, 5vw, 64px); }
+
+/* The parrot perches on the edge of the box: crest over the top, branch on the rim, tail below */
+.newsletter-art { align-self: end; margin-top: -64px; transform: translateY(8%); }
+.newsletter-art img { display: block; width: 100%; height: auto; }
+.newsletter-copy { min-width: 0; padding: 56px 0; }
 .newsletter h2 { font-size: var(--t7); }
 .newsletter p { margin-top: 10px; color: var(--ink); text-wrap: balance; }
 .newsletter form { display: flex; gap: 12px; margin-top: 20px; }
@@ -1167,6 +1169,9 @@ a.card:hover .card-title,
   .grid-4 { --cols: 2; }
   .nav-strip { gap: 28px; }
   .site-footer-columns { grid-template-columns: repeat(4, auto); }
+  .newsletter-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; }
+  .newsletter-art { margin-left: -12px; }
+  .newsletter-copy { padding: 44px 0; }
 
   /* The contents list becomes a strip that stays under the header */
   html { scroll-padding-top: calc(var(--pinned) + 68px); }
@@ -1306,10 +1311,10 @@ a.card:hover .card-title,
   .article-head { padding-top: 28px; }
   .article-standfirst { font-size: var(--t4); }
 
-  .newsletter { margin-block: 56px 40px; padding: 28px 20px; }
-  .newsletter-row { flex-direction: column; align-items: stretch; gap: 20px; }
-  .newsletter-art, .newsletter-copy { flex: none; }
-  .newsletter-art { width: 150px; }
+  .newsletter { margin-block: 96px 40px; padding: 0 20px 28px; }
+  .newsletter-row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .newsletter-art { width: 170px; margin: -44px 0 0; transform: none; }
+  .newsletter-copy { padding: 0; }
   .newsletter form { flex-direction: column; }
   .newsletter input { flex: none; } /* stacked, it would otherwise give up its height */
 }
