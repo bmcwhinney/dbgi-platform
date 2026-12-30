@@ -89,6 +89,8 @@ export interface ArticleFrontmatter {
   heroImageAlt?: string;
   /** Shows the main picture whole on this colour instead of trimming it. Use the colour of the picture's own background. */
   heroBackground?: string;
+  /** A version of the main picture framed for the tall share panel (500 by 630), for pictures that lose their idea when trimmed. */
+  shareImage?: string;
   imageCredit?: string;
   sources?: ArticleSource[];
   disclosure?: string;
