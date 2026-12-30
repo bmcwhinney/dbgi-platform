@@ -70,11 +70,11 @@ export const PROJECTS: Project[] = [
     place: "Roseau Valley to the Boiling Lake",
     sector: "tourism-and-hospitality",
     status: "Under construction",
-    summary: "A 6.6-kilometre line that turns a six-hour hike into a 20-minute ride.",
+    summary: "A 6.6-kilometre line that turns a six-hour hike into a 22-minute ride.",
     headline: { value: "2027", label: "Launch, per the project website" },
     facts: [
       { label: "Length", value: "6.6 km" },
-      { label: "Ride", value: "About 20 minutes one way" },
+      { label: "Ride", value: "About 22 minutes one way" },
       { label: "Employment", value: "More than 360, August 2025" },
       { label: "Capacity", value: "Up to 1,000 visitors an hour, planned" },
       { label: "Bookings", value: "Waitlist open" },
@@ -82,8 +82,8 @@ export const PROJECTS: Project[] = [
     next: "A confirmed opening date and a ticket price.",
     story: "cable-car-boiling-lake",
     source: {
-      label: "Dominica Cable Car, project website (accessed 28 December 2026)",
-      url: "https://dominicacablecar.com/",
+      label: "Dominica Cable Car: About the project (accessed 30 December 2026)",
+      url: "https://dominicacablecar.com/about/",
     },
   },
   {
