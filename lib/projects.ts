@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
     sector: "infrastructure-and-connectivity",
     status: "Under construction",
     summary: "A 3,000-metre runway built for long-haul, wide-body aircraft.",
-    headline: { value: "Q2 2028", label: "Expected completion" },
+    headline: { value: "Q1 2028", label: "Expected completion" },
     facts: [
       { label: "Runway and taxiway", value: "Past 60 percent, August 2026" },
       { label: "Earthworks and culverts", value: "About 78 percent, August 2026" },
@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     story: "dominica-international-airport-runway",
     chart: "airport-progress",
     source: {
-      label: "Dominica News Online, reporting the 2026/27 budget address (6 August 2026)",
+      label: "Dominica News Online, reporting the 2026/27 budget address (6 August 2026). Completion date: prime minister's Independence address (3 November 2026)",
       url: "https://dominicanewsonline.com/news/homepage/homepage-carousel/international-airport-on-track-for-2028-completion-more-than-400-dominicans-employed/",
     },
   },

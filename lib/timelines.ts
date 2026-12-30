@@ -22,7 +22,7 @@ export const DATES_AHEAD: TimelineEntry[] = [
     href: "/projects#cabrits-marina",
   },
   {
-    date: "Second quarter of 2028",
+    date: "First quarter of 2028",
     text: "International airport due to be completed",
     href: "/projects#international-airport",
   },
@@ -39,7 +39,7 @@ export const TIMELINES: Record<string, { title: string; entries: TimelineEntry[]
     entries: [
       { date: "June 2026", text: "The European Commission asks five Caribbean states to end investor citizenship by 1 June 2028" },
       { date: "29 November 2026", text: "Dominica announces that a later timetable has been agreed" },
-      { date: "Second quarter of 2028", text: "International airport due to be completed" },
+      { date: "First quarter of 2028", text: "International airport due to be completed" },
       { date: "1 February 2029", text: "New applications have stopped" },
       { date: "31 December 2029", text: "Processing of existing applications ends" },
       { date: "1 January 2030", text: "The programme is closed" },
