@@ -10,15 +10,16 @@ const LEGACY_SECTORS = {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "image.mux.com" },
-    ],
-  },
   turbopack: {
     root: import.meta.dirname,
   },
   agentRules: false,
+  async headers() {
+    // Each picture's name changes when the picture does, so browsers can keep them for good
+    return [
+      { source: "/pictures/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
+  },
   async redirects() {
     return [
       { source: `/:section(${LEGACY_SECTIONS})`, destination: "/journal", permanent: true },

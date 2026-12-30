@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllArticles, getArticle, getRelatedArticles } from "@/lib/articles";
@@ -10,12 +9,16 @@ import { FigureStrip } from "@/components/FigureStrip";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { SaveButton } from "@/components/SaveButton";
 import { SectionHeader } from "@/components/SectionHeader";
+import { Picture } from "@/components/Picture";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { mdxComponents } from "@/lib/mdx-components";
 import { Card } from "@/components/ArticleCards";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { ShareBar } from "@/components/ShareBar";
 import { articleHref, absoluteArticleUrl } from "@/lib/urls";
+
+const HERO_SIZES =
+  "(min-width: 2400px) 1280px, (min-width: 1800px) 1125px, (min-width: 1064px) 1000px, calc(100vw - 32px)";
 
 export function generateStaticParams() {
   return getAllArticles().map((article) => ({ slug: article.slug }));
@@ -100,22 +103,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
           {article.video ? (
             <div className="article-media">
-              <VideoEmbed
-                playbackId={article.video.playbackId}
-                title={article.video.title ?? article.title}
-                poster={hero}
-              />
+              <VideoEmbed playbackId={article.video.playbackId} title={article.video.title ?? article.title}>
+                {hero && <Picture src={hero} alt={article.heroImageAlt ?? ""} sizes={HERO_SIZES} priority />}
+              </VideoEmbed>
             </div>
           ) : (
             hero && (
               <div className="article-media" style={{ background: article.heroBackground }}>
-                <Image
+                <Picture
                   className={article.heroBackground ? "is-whole" : undefined}
                   src={hero}
                   alt={article.heroImageAlt ?? ""}
-                  width={1600}
-                  height={1000}
-                  sizes="(max-width: 1064px) 100vw, 1000px"
+                  sizes={HERO_SIZES}
+                  whole={Boolean(article.heroBackground)}
                   priority
                 />
               </div>

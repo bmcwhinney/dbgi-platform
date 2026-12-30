@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Viewpoint } from "@/types/content";
+import { Picture } from "./Picture";
 
 export function OpinionBox({ viewpoint }: { viewpoint: Viewpoint }) {
   const href =
@@ -11,7 +11,7 @@ export function OpinionBox({ viewpoint }: { viewpoint: Viewpoint }) {
     <Link href={href} className="viewpoint">
       <div className="viewpoint-portrait">
         {/* Requested well above its display size so it stays sharp on dense screens and when zoomed */}
-        <Image src={viewpoint.image} alt="" width={320} height={320} />
+        <Picture src={viewpoint.image} alt="" sizes="160px" />
       </div>
       <div>
         <span className="eyebrow">Viewpoint</span>

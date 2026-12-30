@@ -15,7 +15,12 @@ function Meta({ article }: { article: StoryCard }) {
 export function LeadCard({ article }: { article: Article }) {
   return (
     <article className="lead">
-      <StoryArt story={article} sizes="(max-width: 720px) 100vw, 45vw" priority large />
+      <StoryArt
+        story={article}
+        sizes="(min-width: 2400px) 610px, (min-width: 1800px) 525px, (min-width: 1081px) 455px, (min-width: 721px) 50vw, calc(100vw - 32px)"
+        priority
+        large
+      />
       <span className="eyebrow">{articleEyebrow(article)}</span>
       <h1>
         <Link href={articleHref(article)}>{typeset(article.title)}</Link>
@@ -37,7 +42,12 @@ export function LeadCard({ article }: { article: Article }) {
 export function FeatureCard({ article }: { article: StoryCard }) {
   return (
     <article className="feature">
-      <StoryArt story={article} sizes="(max-width: 720px) 100vw, 60vw" priority large />
+      <StoryArt
+        story={article}
+        sizes="(min-width: 2400px) 910px, (min-width: 1800px) 790px, (min-width: 1081px) 692px, (min-width: 721px) 55vw, calc(100vw - 32px)"
+        priority
+        large
+      />
       <div>
         <span className="eyebrow">{articleEyebrow(article)}</span>
         <h2>

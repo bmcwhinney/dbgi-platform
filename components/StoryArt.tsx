@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { typeset, type StoryCard } from "@/types/content";
 import { PlayIcon } from "./icons";
+import { Picture } from "./Picture";
 import { SectorIcon } from "./SectorIcon";
 
 /**
@@ -10,7 +10,7 @@ import { SectorIcon } from "./SectorIcon";
  */
 export function StoryArt({
   story,
-  sizes = "(max-width: 720px) 100vw, 33vw",
+  sizes = "(min-width: 2400px) 490px, (min-width: 1800px) 425px, (min-width: 1081px) 370px, (min-width: 721px) 30vw, calc(100vw - 32px)",
   priority = false,
   large = false,
 }: {
@@ -27,14 +27,7 @@ export function StoryArt({
             <PlayIcon /> Watch
           </div>
         )}
-        <Image
-          src={story.heroImage}
-          alt={story.heroImageAlt ?? ""}
-          width={1200}
-          height={800}
-          sizes={sizes}
-          priority={priority}
-        />
+        <Picture src={story.heroImage} alt={story.heroImageAlt ?? ""} sizes={sizes} priority={priority} />
       </div>
     );
   }

@@ -5,6 +5,10 @@
 /.next/
 /out/
 
+# made by scripts/pictures.mjs
+/public/pictures/
+/lib/pictures.json
+
 # production
 /build
 

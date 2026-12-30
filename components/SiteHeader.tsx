@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon, SearchIcon, CloseIcon } from "./icons";
 import { Logo } from "./Logo";
+import { Picture } from "./Picture";
 import { SavedLink } from "./SavedLink";
 import { FORMATS, NAV, SECTORS } from "@/types/content";
 
@@ -97,13 +97,7 @@ export function SiteHeader() {
 
       <section className="masthead-row">
         <aside className="masthead-aside left">
-          <Image
-            src="/images/reporting-from-portsmouth.png"
-            alt="Illustration of a coconut pen"
-            width={184}
-            height={172}
-            loading="eager"
-          />
+          <Picture src="/images/reporting-from-portsmouth.png" alt="Illustration of a coconut pen" sizes="92px" priority />
           <div className="dispatch-caption">Reporting from Portsmouth Dominica</div>
         </aside>
 
@@ -115,13 +109,7 @@ export function SiteHeader() {
         </div>
 
         <aside className="masthead-aside right">
-          <Image
-            src="/images/founder-dispatch-parrot.png"
-            alt="Sisserou parrot carrying a dispatch envelope"
-            width={184}
-            height={143}
-            loading="eager"
-          />
+          <Picture src="/images/founder-dispatch-parrot.png" alt="Sisserou parrot carrying a dispatch envelope" sizes="92px" priority />
           <div className="dispatch-caption">Business news from the nature isle</div>
         </aside>
       </section>

@@ -66,7 +66,7 @@ Body in Markdown. Use `##` for subheadings. Add a house chart with <Chart id="gr
 timeline with <Timeline id="citizenship" />.
 ```
 
-Images go in `public/images/`.
+Images go in `public/images/`, at least 1500 pixels wide if possible. `scripts/pictures.mjs` runs with `npm run dev` and `npm run build` and makes every size readers need, so there is nothing to shrink by hand. If you add a picture while the site is running locally, `npm run pictures` makes its sizes straight away. Show pictures with `components/Picture.tsx`, not `next/image`.
 
 ## Not connected yet
 

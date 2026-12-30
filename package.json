@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "pictures": "node scripts/pictures.mjs",
+    "dev": "npm run pictures && next dev",
+    "build": "npm run pictures && next build",
     "start": "next start",
     "lint": "eslint ."
   },

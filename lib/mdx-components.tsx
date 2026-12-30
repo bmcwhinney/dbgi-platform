@@ -1,15 +1,12 @@
 import type { MDXComponents } from "mdx/types";
-import Image from "next/image";
 import { Chart } from "@/components/Chart";
+import { Picture } from "@/components/Picture";
 import { Timeline } from "@/components/Timeline";
 
 export const mdxComponents: MDXComponents = {
   Chart,
   Timeline,
   img: (props) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img {...props} loading="lazy" style={{ maxWidth: "100%", height: "auto" }} alt={props.alt ?? ""} />
+    <Picture src={String(props.src)} alt={props.alt ?? ""} sizes="(min-width: 721px) 620px, calc(100vw - 32px)" />
   ),
 };
-
-export { Image };
