@@ -61,7 +61,8 @@ export function Picture({
         alt={alt}
         loading={loading}
         fetchPriority={priority ? "high" : undefined}
-        decoding="async"
+        // Pictures already in the browser appear with the page, not a moment after it
+        decoding={priority ? "sync" : "async"}
         className={className}
         style={style}
       />

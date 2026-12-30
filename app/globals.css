@@ -97,7 +97,8 @@ h1, h2, h3 {
 
 a { color: inherit; }
 ul, ol { list-style: none; }
-img { display: block; max-width: 100%; }
+/* Transparent, so the description is read aloud but never flashes up while a picture loads */
+img { display: block; max-width: 100%; color: transparent; }
 /* Only the img takes part in layout; an inline source would add a gap in flex columns */
 picture { display: contents; }
 source { display: none; }
