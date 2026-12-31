@@ -39,6 +39,7 @@ export const TIMELINES: Record<string, { title: string; entries: TimelineEntry[]
     entries: [
       { date: "June 2026", text: "The European Commission asks five Caribbean states to end investor citizenship by 1 June 2028" },
       { date: "29 November 2026", text: "Dominica announces that a later timetable has been agreed" },
+      { date: "23 December 2026", text: "The European Commission publishes the same dates, for all five countries" },
       { date: "First quarter of 2028", text: "International airport due to be completed" },
       { date: "1 February 2029", text: "New applications have stopped" },
       { date: "31 December 2029", text: "Processing of existing applications ends" },

@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
     place: "Wesley",
     sector: "infrastructure-and-connectivity",
     status: "Under construction",
-    summary: "A 3,000-metre runway built for long-haul, wide-body aircraft.",
+    summary: "A 2,850-metre runway built for long-haul, wide-body aircraft.",
     headline: { value: "Q1 2028", label: "Expected completion" },
     facts: [
       { label: "Runway and taxiway", value: "Past 60 percent, August 2026" },
@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     story: "dominica-international-airport-runway",
     chart: "airport-progress",
     source: {
-      label: "Dominica News Online, reporting the 2026/27 budget address (6 August 2026). Completion date: prime minister's Independence address (3 November 2026)",
+      label: "Dominica News Online, reporting the 2026/27 budget address (6 August 2026). Completion date: prime minister's Independence address (3 November 2026). Runway length: Citizenship by Investment Unit",
       url: "https://dominicanewsonline.com/news/homepage/homepage-carousel/international-airport-on-track-for-2028-completion-more-than-400-dominicans-employed/",
     },
   },
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
     place: "Roseau Valley to the Boiling Lake",
     sector: "tourism-and-hospitality",
     status: "Under construction",
-    summary: "A 6.6-kilometre line that turns a six-hour hike into a 22-minute ride.",
+    summary: "A 6.6-kilometre line that turns a six-hour round trip on foot into a 22-minute ride each way.",
     headline: { value: "2027", label: "Launch, per the project website" },
     facts: [
       { label: "Length", value: "6.6 km" },
